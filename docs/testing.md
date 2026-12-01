@@ -344,7 +344,7 @@ with its version. It's saved in `/data/bin`, so later starts skip the download.
 | `!music play never gonna give you up` joins and posts "Now playing …"; you hear it | ✅ 2026-11-22 | ✅ 2026-11-19 |
 | Two more `!music play …`: "Queued … at position n"; `!music queue` lists them | | |
 | `!music pause`, wait a minute, `!music resume`: it carries on where it stopped; `!music now` says "(paused)" while paused | | ✅ |
-| `!music volume 30` while playing: quieter right away; the next track is quiet too; `!music volume` says 30%; still 30% after a container restart; `!music volume 100` back to normal | | |
+| `!music volume 30` while playing: quieter right away; the next track is quiet too; `!music volume` says 30%; still 30% after a container restart; `!music volume 100` back to normal | ✅ 2026-12-01 | |
 | `!music skip` moves to the next track; the next one starts by itself when one ends | | |
 | A playlist link queues its tracks ("Queued n tracks from the playlist") | | |
 | `!music remove 2`, `!music shuffle`, `!music clear`, `!music stop` | | |
@@ -358,6 +358,9 @@ track stops right after a long pause, that's why. A long track cutting off early
 watching for.
 
 ## 9. Settings export / import
+
+**Result 2026-12-01:** works (live test by the maintainer; individual rows not recorded).
+
 
 ### Commands
 
@@ -391,6 +394,9 @@ server (channels ignore case, `#`, spaces, `-` and `_`).
 
 ## 10. Server structure copy (Discord → Fluxer)
 
+**Result 2026-12-01:** works (live test by the maintainer; individual rows not recorded).
+
+
 ```
 $admin structure export            ← admins, on the Discord server: the file comes by DM
 $admin structure import            ← server owner, on the Fluxer server, file attached: preview by DM
@@ -422,6 +428,8 @@ Settings: `FLUXER_URL` / `FLUXER_TOKEN` for the self-hosted instance as before, 
 
 ## 12. Free games
 
+Subscribed 2026-11-27; nothing posted yet because no new giveaway has started since (checked 2026-12-01). Epic changes Thursdays.
+
 | Test | Result |
 |---|---|
 | `$freegames add #channel` posts a notice there and replies with what's free right now (not posted) | |
@@ -435,6 +443,9 @@ Settings: `FLUXER_URL` / `FLUXER_TOKEN` for the self-hosted instance as before, 
 | Works the same on Fluxer | |
 
 ## 13. Autorole
+
+**Result 2026-12-01:** works (live test by the maintainer; individual rows not recorded).
+
 
 First turn on **Server Members Intent** (Discord developer portal → Bot → Privileged Gateway
 Intents) and restart botsu.

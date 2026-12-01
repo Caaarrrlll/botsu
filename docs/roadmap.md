@@ -81,7 +81,7 @@ The easiest cross-platform feature: "post a message in channel X". Replaces Red'
 - [x] Alerts target channels on either platform; the same source can post to Discord and Fluxer channels.
 - [x] Live test: YouTube uploads, YouTube live and Twitch live posted on Discord and Fluxer; no reposts after a restart (2026-11-20). Left for later: a restart while a stream is live, a scheduled premiere.
 - [x] `tube import` / `twitch import`: create subscriptions from a pasted list (Red's `tube list` format, Twitch names with `and`/commas, `youtube:`/`twitch:` sections).
-- [x] Red parity: custom alert text (`tube|twitch message`, placeholders) and a role / @everyone / @here mention per subscription (`tube|twitch mention`), migration 5. Live test in testing.md section 5.
+- [x] Red parity: custom alert text (`tube|twitch message`, placeholders) and a role / @everyone / @here mention per subscription (`tube|twitch mention`), migration 5. Live test in testing.md section 5. Mentions live-tested 2026-12-01.
 - [x] `tube|twitch remove <name> #channel` removes a source from one channel only.
 - [x] Alert embeds: botsu posts its own embed with a large image (YouTube thumbnail, Twitch live frame), `set embeds on|off` per server (on by default), plain-text fallback. Live test in testing.md section 5.
 - [ ] Parked: Twitch EventSub over WebSocket (live alerts within seconds; needs a user token). Same status as YouTube cookies.
@@ -128,7 +128,7 @@ Get the project building and publishing itself before the bigger features land.
 - [x] Red parity: per-server prefix (`setprefix`, mods).
 - [x] `docs/install-linux.md` + `deploy/systemd/botsu.service`: build from source, `/etc/botsu/botsu.env` (600), `DynamicUser` + `StateDirectory` (`/var/lib/botsu`), hardened sandbox (`systemd-analyze security`: 3.2 OK). Phase 6 adds ffmpeg and yt-dlp.
 - [x] GitHub Releases carry prebuilt binaries (`.github/workflows/release.yml`, on `v*` tags; run by hand to only build): Linux x86_64 `.tar.gz` and `.deb` (built on Ubuntu 22.04, glibc 2.35+, so Fedora and Arch too) and Windows x86_64 `.zip`. Guides: install-linux.md (`.deb`, `.tar.gz`, source builds for Debian/Ubuntu, Fedora, Arch), install-windows.md.
-- [ ] First release: tag `v0.1.0`. Dry run passed 2026-11-20 (run 44696458540: .tar.gz, .deb, .zip; the Windows build starts and creates `dataotsu.env`).
+- [x] First release: tag `v0.1.0`. Dry run passed 2026-11-20 (run 44696458540: .tar.gz, .deb, .zip; the Windows build starts and creates `dataotsu.env`). Released 2026-11-20 (GitHub release v0.1.0).
 
 **Done when:** pushing to `master` publishes a new image to Docker Hub, and Unraid can update to it through the template.
 
@@ -139,7 +139,7 @@ Small features that share one prerequisite: knowing who may run what.
 - [x] **Permissions** (`permissions.rs`): bot owner (`BOTSU_OWNERS`) > server owner > admin > mod > everyone. Admin = a role set with `set adminrole add`, or any role with Administrator (including `@everyone`), so it works without setup. Mod = a role set with `set modrole add`. Stored per platform and server (migration 3, `guild_roles`). Each command declares a minimum level; the bot only looks levels up (a few API calls) for commands that need one. Lookup failures count as "everyone".
 - [x] **Cleanup** (mods): `cleanup messages <n>`, `cleanup user <@user> <n>`, `cleanup bots <n>` (bot messages and prefix commands). Up to 1000, scanning up to 1000 messages; stops at 14 days old (bulk-delete limit, applied on both platforms); batches of 100 with one-by-one fallback; the confirmation deletes itself after 5 s.
 - [x] **Admin** (admins): `addrole <@user> <role>`, `removerole <@user> <role>` (role by mention, ID or name; roles with Administrator only by the server owner), `announce <#channel> <text>`.
-- [x] **Autorole** (server owner): `set autorole <role>|off`; new members (not bots) get the role when they join (`Bot::member_joined`, Discord `GUILD_MEMBER_ADD` with the privileged Server Members Intent, Fluxer `GUILD_MEMBER_ADD`). Roles with moderator or admin permissions are refused. Without the intent Discord connects anyway and logs a warning. Released to `latest` on 2026-11-28 by user choice, before the live test (testing.md section 13).
+- [x] **Autorole** (server owner): `set autorole <role>|off`; new members (not bots) get the role when they join (`Bot::member_joined`, Discord `GUILD_MEMBER_ADD` with the privileged Server Members Intent, Fluxer `GUILD_MEMBER_ADD`). Roles with moderator or admin permissions are refused. Without the intent Discord connects anyway and logs a warning. Released to `latest` on 2026-11-28 by user choice, before the live test (testing.md section 13). Live-tested 2026-12-01.
 - [x] `help` only lists commands the caller may run.
 - [x] Channel IDs from other servers are refused everywhere a channel is given (`announce`, `tube/twitch add` targets, import channel IDs).
 - [x] Invite permissions add Manage Messages and Manage Roles.
@@ -177,7 +177,7 @@ search/URL ──► yt-dlp (subprocess) ──► stream URL ──► ffmpeg �
 - [x] **yt-dlp** as a subprocess (`ytdlp.rs`), off the event loop. Lookup with `--flat-playlist -J` when queued (title, length, page URL); the audio is fetched **when a track starts** (`yt-dlp -o -` piped into ffmpeg; YouTube often refuses bare stream URLs). Search via `ytsearch1:`.
 - [x] **ffmpeg** reads yt-dlp's output on stdin on both platforms (Fluxer via the vendored `play_input` patch); `-reconnect` flags are added for http inputs.
 - [x] **yt-dlp updatable without an image rebuild:** botsu downloads the standalone build into `/data/bin` on first start, runs `yt-dlp -U` daily and on `music update` (bot owners). `BOTSU_YTDLP` uses another copy. The image ships Deno (yt-dlp needs a JavaScript runtime for YouTube since 2025.11).
-- [ ] Live test on Discord and Fluxer: checklist in [testing.md](testing.md) section 8. Fluxer playback confirmed 2026-11-19, Discord 2026-11-22 (112.5 MiB, 0.06% CPU while playing). Seen once: yt-dlp `HTTP Error 403` on a Fluxer track while Discord was also playing; yt-dlp was current and a retry worked, so a one-off. If it repeats: retry once on 403, then the cookies file.
+- [x] Live test on Discord and Fluxer: checklist in [testing.md](testing.md) section 8. Fluxer playback confirmed 2026-11-19, Discord 2026-11-22 (112.5 MiB, 0.06% CPU while playing). Seen once: yt-dlp `HTTP Error 403` on a Fluxer track while Discord was also playing; yt-dlp was current and a retry worked, so a one-off. If it repeats: retry once on 403, then the cookies file. Volume live-tested 2026-12-01.
 - [ ] Parked: optional cookies file in `/data` for YouTube anti-bot checks (only if YouTube starts refusing the server's IP).
 - [x] **Discord voice:** songbird, with DAVE confirmed in phase 0.
 - [x] **Fluxer voice:** botsu's patched fluxer-rust (`vendor/`) adds `play_input`: ffmpeg with reconnect flags, reading yt-dlp's output from stdin, errors returned to botsu instead of posted to a channel. Both platforms now pipe `yt-dlp -o -` into ffmpeg.
@@ -193,11 +193,11 @@ Runbook: [cutover.md](cutover.md).
 - [x] Run botsu next to Red on Discord with a different prefix (`!`, since phase 2).
 - [x] Give it `$` (cutover.md step 2), 2026-11-22: template Command prefix cleared (blank = `$`). Red turned off; kicked from the server that had nothing configured. A `BOTSU_PREFIX=!` left in botsu.env would still win over the blank field.
 - [x] Move Tube/streams subscriptions and mod settings over (2026-11-22, all three Discord servers; from Red's cog settings: 5 Tube subscriptions, 5 Twitch alerts, volume 60. Red had no mod log, cases, custom commands, admin/mod roles or prefixes to move).
-- [ ] Stop Red, then remove the Red container and Lavalink. Record memory before and after. Red stopped 2026-11-22 and kept a week as rollback (idle: Red 376 MiB, botsu 34 MiB). After the week: delete Red's Discord application (removes it from all servers, no `$leave` needed; irreversible), then the container, Lavalink and their appdata.
+- [x] Stop Red, then remove the Red container and Lavalink. Record memory before and after. Red stopped 2026-11-22 and kept a week as rollback (idle: Red 376 MiB, botsu 34 MiB). After the week: delete Red's Discord application (removes it from all servers, no `$leave` needed; irreversible), then the container, Lavalink and their appdata. Done 2026-12-01: Red, Lavalink and their traces removed from the server.
 - [ ] Update the server notes (template snapshot, env file location, update procedure).
-- [x] Export/import a server's setup between any two servers, Discord or Fluxer (`admin export`, `admin import` + file → preview → `confirm`; `--replace`, `map old = new`). No user data. `transfer.rs`; plan and details: [settings-migration.md](settings-migration.md). Live test: testing.md section 9.
+- [x] Export/import a server's setup between any two servers, Discord or Fluxer (`admin export`, `admin import` + file → preview → `confirm`; `--replace`, `map old = new`). No user data. `transfer.rs`; plan and details: [settings-migration.md](settings-migration.md). Live test: testing.md section 9. Live-tested 2026-12-01.
 - [ ] Optional, later: `import --create-channels`, and `import from <platform> <server>` within one botsu.
-- [x] Server structure copy, Discord → Fluxer (`admin structure export|import|confirm|cancel`, results by DM): roles, categories, channels, per-role channel overrides, name/icon/banner. No members. `structure.rs`; live test: testing.md section 10.
+- [x] Server structure copy, Discord → Fluxer (`admin structure export|import|confirm|cancel`, results by DM): roles, categories, channels, per-role channel overrides, name/icon/banner. No members. `structure.rs`; live test: testing.md section 10. Live-tested 2026-12-01.
 
 **Done when:** Red is gone and nobody noticed.
 

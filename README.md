@@ -26,13 +26,14 @@ release: [v0.1.0](https://github.com/Caaarrrlll/botsu/releases/tag/v0.1.0).
 | Area | State |
 |---|---|
 | Alerts (YouTube, Twitch) | live on both platforms |
-| Free games (Epic, Steam, GOG) | built; live test pending |
-| Music | live on both platforms |
-| Server tools | built; `cleanup` live-tested, the rest pending |
+| Free games (Epic, Steam, GOG) | built; waiting for the first new giveaway |
+| Music | live on both platforms, volume included |
+| Server tools | built; `cleanup`, autorole and `admin structure` live-tested, the rest pending |
 | Moderation | built; live test pending |
-| Custom commands, per-server prefix, settings export/import | built; live test pending |
+| Settings export/import | live-tested |
+| Custom commands, per-server prefix | built; live test pending |
 | CI/CD | every push to `master` publishes the Docker image; `vX.Y.Z` tags publish release binaries |
-| Cutover from Red | done 2026-11-22; Red's removal pending |
+| Cutover from Red | done 2026-11-22; Red removed from the server 2026-12-01 |
 
 Memory: about 34 MiB idle, about 112 MiB while playing music on Discord
 ([details](docs/resource-usage.md)). Live test checklists: [docs/testing.md](docs/testing.md).
