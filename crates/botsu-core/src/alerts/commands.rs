@@ -337,6 +337,34 @@ fn list_extras(s: &Subscription, names: &HashMap<String, String>) -> String {
     out
 }
 
+/// `list`, shared by the alert commands: this server's subscriptions of `kind`, one `line`
+/// each (plus its mention and custom-text notes), or `empty` when there are none. Long lists
+/// are split over several messages.
+async fn list_alerts(
+    ctx: &CommandContext,
+    store: &Store,
+    kind: AlertKind,
+    (title, empty): (&str, String),
+    line: impl Fn(&Subscription) -> String,
+) -> Result<()> {
+    let subs = store.list_subscriptions(kind, ctx.message.platform, scope(ctx))?;
+    if subs.is_empty() {
+        ctx.reply(&empty).await?;
+        return Ok(());
+    }
+    let mentions: Vec<String> = subs.iter().filter_map(|s| s.mention.clone()).collect();
+    let names = mention_names(ctx, &mentions).await;
+    let mut lines = vec![format!("{title}:")];
+    lines.extend(
+        subs.iter()
+            .map(|s| format!("• {}{}", line(s), list_extras(s, &names))),
+    );
+    for message in crate::command::split_lines(&lines, crate::command::MESSAGE_MAX) {
+        ctx.reply(&message).await?;
+    }
+    Ok(())
+}
+
 /// For `import`: everything after the subcommand, keeping line breaks, with an optional
 /// `#channel` right after `import` (`!tube import #alerts` + the pasted list on the next lines).
 /// Returns the pasted body and the forced target channel, if one was given.
@@ -782,36 +810,26 @@ impl Command for TubeCommand {
                 set_mention(&ctx, &self.store, found, arg).await
             }
             "list" => {
-                let subs = self.store.list_subscriptions(
+                let empty = format!(
+                    "No YouTube alerts here yet. Add one with `{}tube add <channel>`.",
+                    ctx.prefix
+                );
+                list_alerts(
+                    &ctx,
+                    &self.store,
                     AlertKind::YouTube,
-                    ctx.message.platform,
-                    scope(&ctx),
-                )?;
-                let mentions: Vec<String> = subs.iter().filter_map(|s| s.mention.clone()).collect();
-                let names = mention_names(&ctx, &mentions).await;
-                let text = if subs.is_empty() {
-                    format!(
-                        "No YouTube alerts here yet. Add one with `{}tube add <channel>`.",
-                        ctx.prefix
-                    )
-                } else {
-                    let lines: Vec<String> = subs
-                        .iter()
-                        .map(|s| {
-                            format!(
-                                "• **{}** (`{}`) → <#{}>{}{}",
-                                escape_md(&s.source_name),
-                                s.source_id,
-                                s.channel_id,
-                                if s.include_shorts { " (Shorts on)" } else { "" },
-                                list_extras(s, &names)
-                            )
-                        })
-                        .collect();
-                    format!("YouTube alerts:\n{}", lines.join("\n"))
-                };
-                ctx.reply(&text).await?;
-                Ok(())
+                    ("YouTube alerts", empty),
+                    |s| {
+                        format!(
+                            "**{}** (`{}`) → <#{}>{}",
+                            escape_md(&s.source_name),
+                            s.source_id,
+                            s.channel_id,
+                            if s.include_shorts { " (Shorts on)" } else { "" }
+                        )
+                    },
+                )
+                .await
             }
             _ => Err(Error::Usage(Self::usage(&ctx.prefix))),
         }
@@ -1098,35 +1116,25 @@ impl Command for TwitchCommand {
                 Ok(())
             }
             "list" => {
-                let subs = self.store.list_subscriptions(
+                let empty = format!(
+                    "No Twitch alerts here yet. Add one with `{}twitch add <name>`.",
+                    ctx.prefix
+                );
+                list_alerts(
+                    &ctx,
+                    &self.store,
                     AlertKind::Twitch,
-                    ctx.message.platform,
-                    scope(&ctx),
-                )?;
-                let mentions: Vec<String> = subs.iter().filter_map(|s| s.mention.clone()).collect();
-                let names = mention_names(&ctx, &mentions).await;
-                let text = if subs.is_empty() {
-                    format!(
-                        "No Twitch alerts here yet. Add one with `{}twitch add <name>`.",
-                        ctx.prefix
-                    )
-                } else {
-                    let lines: Vec<String> = subs
-                        .iter()
-                        .map(|s| {
-                            format!(
-                                "• **{}** (`twitch.tv/{}`) → <#{}>{}",
-                                escape_md(&s.source_name),
-                                s.source_key,
-                                s.channel_id,
-                                list_extras(s, &names)
-                            )
-                        })
-                        .collect();
-                    format!("Twitch alerts:\n{}", lines.join("\n"))
-                };
-                ctx.reply(&text).await?;
-                Ok(())
+                    ("Twitch alerts", empty),
+                    |s| {
+                        format!(
+                            "**{}** (`twitch.tv/{}`) → <#{}>",
+                            escape_md(&s.source_name),
+                            s.source_key,
+                            s.channel_id
+                        )
+                    },
+                )
+                .await
             }
             _ => Err(Error::Usage(Self::usage(&ctx.prefix))),
         }
@@ -1365,34 +1373,15 @@ impl Command for FreeGamesCommand {
                 set_mention(&ctx, &self.store, found, arg).await
             }
             "list" => {
-                let subs = self.store.list_subscriptions(
-                    AlertKind::FreeGames,
-                    ctx.message.platform,
-                    scope(&ctx),
-                )?;
-                let mentions: Vec<String> = subs.iter().filter_map(|s| s.mention.clone()).collect();
-                let names = mention_names(&ctx, &mentions).await;
-                let text = if subs.is_empty() {
-                    format!(
-                        "No free games alerts here yet. Add them with `{}freegames add`.",
-                        ctx.prefix
-                    )
-                } else {
-                    let lines: Vec<String> = subs
-                        .iter()
-                        .map(|s| {
-                            format!(
-                                "• **{}** → <#{}>{}",
-                                s.source_name,
-                                s.channel_id,
-                                list_extras(s, &names)
-                            )
-                        })
-                        .collect();
-                    format!("Free games alerts:\n{}", lines.join("\n"))
-                };
-                ctx.reply(&text).await?;
-                Ok(())
+                let empty = format!(
+                    "No free games alerts here yet. Add them with `{}freegames add`.",
+                    ctx.prefix
+                );
+                let title = ("Free games alerts", empty);
+                list_alerts(&ctx, &self.store, AlertKind::FreeGames, title, |s| {
+                    format!("**{}** → <#{}>", s.source_name, s.channel_id)
+                })
+                .await
             }
             _ => Err(Error::Usage(Self::usage(&ctx.prefix))),
         }

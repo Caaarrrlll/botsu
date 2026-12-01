@@ -364,9 +364,6 @@ const HELP_SECTIONS: &[(&str, &[&str])] = &[
 /// Commands that work but aren't listed in `help`.
 const HELP_HIDDEN: &[&str] = &["ping"];
 
-/// Discord's limit is 2000 characters; leave room.
-const HELP_MESSAGE_MAX: usize = 1900;
-
 /// The lines of one section: `$name  help`, and each group's subcommands indented under it.
 /// Names line up in a column. Backticks in help texts would show literally in a code block,
 /// so they're dropped.
@@ -399,7 +396,7 @@ fn help_section(title: &str, lines: &[String]) -> Vec<String> {
     let mut messages = Vec::new();
     let mut current = format!("**{title}**\n```\n");
     for line in lines {
-        if current.len() + line.len() + 5 > HELP_MESSAGE_MAX && current.contains('\n') {
+        if current.len() + line.len() + 5 > crate::command::MESSAGE_MAX && current.contains('\n') {
             current.push_str("```");
             messages.push(current);
             current = format!("**{title}** (continued)\n```\n");

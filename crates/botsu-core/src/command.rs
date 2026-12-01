@@ -177,6 +177,32 @@ impl Group {
     }
 }
 
+/// How long one reply may be. Discord's limit is 2000 characters; this leaves room for a
+/// mention or formatting added around it.
+pub const MESSAGE_MAX: usize = 1900;
+
+/// Joins `lines` into as few messages as possible, each at most `max` characters, breaking only
+/// between lines. A single line longer than `max` is cut.
+pub fn split_lines(lines: &[String], max: usize) -> Vec<String> {
+    let mut messages = Vec::new();
+    let mut current = String::new();
+    for line in lines {
+        let line: String = line.chars().take(max).collect();
+        let needed = current.chars().count() + line.chars().count() + 1;
+        if !current.is_empty() && needed > max {
+            messages.push(std::mem::take(&mut current));
+        }
+        if !current.is_empty() {
+            current.push('\n');
+        }
+        current.push_str(&line);
+    }
+    if !current.is_empty() {
+        messages.push(current);
+    }
+    messages
+}
+
 /// A command's subcommands as a code block, laid out like `help`: `**title**`, then one
 /// aligned `<command> <sub>  <what it does>` line each.
 pub fn usage_block(title: &str, command: &str, subs: &[(&str, &str)]) -> String {
@@ -454,5 +480,21 @@ mod tests {
     fn multi_char_prefix() {
         assert_eq!(parse("b!", "b!help"), Some(("help".into(), "")));
         assert_eq!(parse("b!", "b ping"), None);
+    }
+}
+
+#[cfg(test)]
+mod split_tests {
+    use super::split_lines;
+
+    #[test]
+    fn splits_between_lines() {
+        let lines: Vec<String> = (0..10).map(|i| format!("line {i:02}")).collect();
+        let messages = split_lines(&lines, 25);
+        assert!(messages.iter().all(|m| m.chars().count() <= 25));
+        assert_eq!(messages.join("\n"), lines.join("\n"));
+        assert_eq!(messages.len(), 4);
+        assert_eq!(split_lines(&["x".repeat(30)], 25), vec!["x".repeat(25)]);
+        assert!(split_lines(&[], 25).is_empty());
     }
 }
