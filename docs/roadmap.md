@@ -262,14 +262,15 @@ change.
 
 Checks during the trial:
 
-- [ ] Image updated on the server (record the date).
+- [x] Image updated on the server: 2026-12-01 19:59 SAST (`c353dd1`).
 - [ ] Idle memory recorded right after the update, then every few days (`ssh unraid-ro stats`).
   Before the review: ~16 MiB after a start, ~54 MiB after 3.4 days with music sessions.
+  - 2026-12-01 19:59, just started: 19.04 MiB
+- [x] `docker logs botsu` has no colour codes (checked 2026-12-01).
 - [ ] Fluxer music, a few times: plays while people talk in the channel, leaves by itself after
   the idle timeout, memory drops back afterwards.
 - [ ] Discord music still plays and leaves.
 - [ ] `tube list` / `twitch list` / `freegames list` still look the same.
-- [ ] `docker logs botsu` has no colour codes.
 - [ ] By 2026-12-15: no problems → tick this section and drop the rollback note; memory still
   climbing while idle → try `MALLOC_ARENA_MAX=2` in the image.
 
