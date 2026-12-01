@@ -245,7 +245,35 @@ are exempt.
 - [ ] Kept in memory (a sliding one-hour window); a restart resets it, which is fine for spam
   protection.
 
-## Code review (first pass 2026-12-01, on `experimental`)
+## Code review (first pass 2026-12-01, released to `latest` the same day)
+
+### Trial and rollback plan (check by 2026-12-15)
+
+The review changes went straight to `latest` (user choice: botsu serves two servers, so a trial
+on the live bot is fine). No database migration is involved, so going back is only an image
+change.
+
+- **Rollback image:** `caaarrrlll/botsu:sha-bb6fbb8`, the `latest` build before the review
+  (2026-11-28). Unraid: Docker → botsu → Edit → Repository `caaarrrlll/botsu:sha-bb6fbb8` →
+  Apply. Back to normal: Repository `caaarrrlll/botsu:latest` → Apply. The data folder works with
+  both.
+- **Roll back if:** music on Fluxer no longer plays or joins, the bot stops answering on a
+  platform, alerts stop posting, or memory climbs clearly higher than before.
+
+Checks during the trial:
+
+- [ ] Image updated on the server (record the date).
+- [ ] Idle memory recorded right after the update, then every few days (`ssh unraid-ro stats`).
+  Before the review: ~16 MiB after a start, ~54 MiB after 3.4 days with music sessions.
+- [ ] Fluxer music, a few times: plays while people talk in the channel, leaves by itself after
+  the idle timeout, memory drops back afterwards.
+- [ ] Discord music still plays and leaves.
+- [ ] `tube list` / `twitch list` / `freegames list` still look the same.
+- [ ] `docker logs botsu` has no colour codes.
+- [ ] By 2026-12-15: no problems → tick this section and drop the rollback note; memory still
+  climbing while idle → try `MALLOC_ARENA_MAX=2` in the image.
+
+### Review notes
 
 A full read-through of the Rust code, once the feature work settles. Guiding rule: KISS. Prefer
 plain functions and data over design patterns, traits and layers of abstraction; remove
