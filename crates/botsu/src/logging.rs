@@ -128,6 +128,16 @@ fn choose(env: impl Fn(&str) -> Option<String>, file: impl Fn(&str) -> Option<St
     Source::BotsuLog(String::new())
 }
 
+/// The log line format. Colours only on a real terminal: in `docker logs` and log files the
+/// colour codes show up as `[2m`, `[32m` and make the log hard to read and search.
+fn output<S>() -> tracing_subscriber::fmt::Layer<S>
+where
+    S: tracing::Subscriber + for<'a> tracing_subscriber::registry::LookupSpan<'a>,
+{
+    use std::io::IsTerminal;
+    tracing_subscriber::fmt::layer().with_ansi(std::io::stdout().is_terminal())
+}
+
 /// Starts logging to stdout (Docker keeps it; see `docker logs`).
 pub fn init() {
     // The settings file may not exist yet, or may be unreadable: logging still starts.
@@ -140,7 +150,7 @@ pub fn init() {
             match EnvFilter::try_new(&rust_log) {
                 Ok(filter) => {
                     tracing_subscriber::registry()
-                        .with(tracing_subscriber::fmt::layer().with_filter(filter))
+                        .with(output().with_filter(filter))
                         .init();
                     tracing::info!(RUST_LOG = %rust_log, "log filter from RUST_LOG");
                     return;
@@ -156,11 +166,9 @@ pub fn init() {
 
     let (levels, unknown) = Levels::parse(&botsu_log);
     tracing_subscriber::registry()
-        .with(
-            tracing_subscriber::fmt::layer().with_filter(filter_fn(move |meta| {
-                levels.allows(meta.target(), meta.level())
-            })),
-        )
+        .with(output().with_filter(filter_fn(move |meta| {
+            levels.allows(meta.target(), meta.level())
+        })))
         .init();
     if !unknown.is_empty() {
         tracing::warn!(

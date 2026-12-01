@@ -277,6 +277,10 @@ Changed:
   running. `FluxerVoice::leave` now closes the room through its own handle (the client's copy is
   lost if Fluxer reconnected during a session), and a join that fails after connecting closes
   its room (vendored fluxer-rust).
+- Fluxer voice kept the gateway context from READY. A resumed session (op 7, closed socket) has
+  a new context but sends no READY, so voice joins went out on the old session's dead socket and
+  kept it alive. The context is now refreshed from every message.
+- The log had ANSI colour codes in `docker logs`; colours now only on a real terminal.
 - Import and structure previews nobody confirmed stayed in memory until a restart; they now
   expire when the pending map is used.
 - `tube`/`twitch`/`freegames list` shared one copy (`list_alerts`), which also splits long lists:
