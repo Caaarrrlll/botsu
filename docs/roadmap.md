@@ -245,26 +245,60 @@ are exempt.
 - [ ] Kept in memory (a sliding one-hour window); a restart resets it, which is fine for spam
   protection.
 
-## Code review (no date yet)
+## Code review (first pass 2026-12-01, on `experimental`)
 
 A full read-through of the Rust code, once the feature work settles. Guiding rule: KISS. Prefer
 plain functions and data over design patterns, traits and layers of abstraction; remove
 abstractions that only have one use.
 
-- [ ] **Rust issues:** trait design and use (object safety, `async_trait` costs, default methods
+- [x] **Rust issues:** trait design and use (object safety, `async_trait` costs, default methods
   hiding missing behaviour, traits with a single implementation), borrowing and ownership
   (needless clones, `Arc`/`Mutex` where a plain value would do, locks held across `.await`,
   `unwrap`/`expect` that can panic in production), error handling (lost context, errors
   swallowed silently), and `unsafe` or blocking calls on the async runtime.
-- [ ] **Simplicity:** code that could be shorter or more direct, duplicated logic between the
+- [x] **Simplicity:** code that could be shorter or more direct, duplicated logic between the
   `tube`/`twitch`/moderation commands, string building and parsing done by hand in several
   places, modules that grew too large (`transfer.rs`, `moderation.rs`).
-- [ ] **Best-practices loop:** run `cargo clippy` with the pedantic group as a review aid (fix
+- [x] **Best-practices loop:** run `cargo clippy` with the pedantic group as a review aid (fix
   what reads better, ignore the rest), check dependency freshness and features
   (`cargo tree -d`, unused features), and repeat review → fix → test until a pass finds nothing
   worth changing.
-- [ ] Record what was changed and what was deliberately left as is, so the next review starts
+- [x] Record what was changed and what was deliberately left as is, so the next review starts
   from there.
+
+**First pass, 2026-12-01.** Started because idle memory went from ~16 MiB after a start to ~54 MiB
+after 3.4 days with music sessions in between.
+
+Changed:
+- Fluxer voice joined LiveKit rooms with `auto_subscribe` on, so every other speaker's audio was
+  received, decoded and copied every 10 ms for nothing. The vendored fluxer-rust now joins with
+  it off (vendor/README.md).
+- Import and structure previews nobody confirmed stayed in memory until a restart; they now
+  expire when the pending map is used.
+- `tube`/`twitch`/`freegames list` shared one copy (`list_alerts`), which also splits long lists:
+  before, about 30+ YouTube channels made the reply exceed 2000 characters and nothing was
+  posted. `command::split_lines` and `command::MESSAGE_MAX` are shared with `help`.
+
+Checked and fine: no locks held across `.await` (std mutexes only guard short sections), no
+production `unwrap` apart from the SIGTERM handler and one checked `expect`, blocking calls only
+at startup (config, data dir) plus SQLite by design, child processes killed when a track ends
+(yt-dlp `kill_on_drop`, songbird owns its ffmpeg), maps cleaned up or bounded by the number of
+servers, one shared HTTP client, background tasks either end or exist once. Discarded results
+(`let _ =`) are all replies or clean-ups where failing is fine. songbird has no receive feature.
+
+Left as is, on purpose:
+- `clippy::pedantic`: about 300 hints, nearly all doc style (`missing_errors_doc`,
+  `must_use_candidate`, `doc_markdown`, `format_push_string`) or harmless casts (u64 → usize on
+  64-bit, migration indexes). Not worth the churn.
+- Two `reqwest` versions (0.12 from serenity/songbird/livekit, 0.13 for botsu and fluxer-rust)
+  and three `rustls`: set by the dependencies; downgrading botsu wouldn't remove 0.13
+  (fluxer-rust needs it).
+- Large modules (`moderation.rs`, `alerts/commands.rs`, `transfer.rs`): a large share is tests;
+  splitting them wouldn't make them simpler.
+- `tube`/`twitch` import detection and `find_some` are still per command (two short copies).
+
+Next: watch idle memory with `ssh unraid-ro stats` after this reaches the server. If it still
+climbs without music, try `MALLOC_ARENA_MAX=2` in the image.
 
 ## Bonus: Stoat
 
