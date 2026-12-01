@@ -327,8 +327,12 @@ impl StructureCommand {
         }
     }
 
+    /// The previews waiting for `confirm`. Expired ones are dropped on every access, so
+    /// previews nobody confirmed or cancelled don't stay in memory until a restart.
     fn pending(&self) -> std::sync::MutexGuard<'_, HashMap<PendingKey, (Instant, Structure)>> {
-        self.pending.lock().unwrap_or_else(|p| p.into_inner())
+        let mut pending = self.pending.lock().unwrap_or_else(|p| p.into_inner());
+        pending.retain(|_, (at, _)| at.elapsed() < PENDING_FOR);
+        pending
     }
 
     fn usage(p: &str) -> String {
@@ -398,11 +402,7 @@ impl StructureCommand {
             guild.to_owned(),
             ctx.message.author.id.clone(),
         );
-        let Some((_, s)) = self
-            .pending()
-            .remove(&key)
-            .filter(|(at, _)| at.elapsed() < PENDING_FOR)
-        else {
+        let Some((_, s)) = self.pending().remove(&key) else {
             return Err(Error::Usage(format!(
                 "Nothing to confirm: run `{}structure import` with the file first.",
                 ctx.prefix

@@ -871,8 +871,12 @@ impl ImportCommand {
         }
     }
 
+    /// The previews waiting for `confirm`. Expired ones are dropped on every access, so
+    /// previews nobody confirmed or cancelled don't stay in memory until a restart.
     fn pending(&self) -> std::sync::MutexGuard<'_, HashMap<PendingKey, (Instant, Plan)>> {
-        self.pending.lock().unwrap_or_else(|p| p.into_inner())
+        let mut pending = self.pending.lock().unwrap_or_else(|p| p.into_inner());
+        pending.retain(|_, (at, _)| at.elapsed() < PENDING_FOR);
+        pending
     }
 
     fn usage(p: &str) -> String {
@@ -991,14 +995,13 @@ impl Command for ImportCommand {
         {
             Some("confirm") => {
                 let pending = self.pending().remove(&key);
-                let Some((at, plan)) = pending.filter(|(at, _)| at.elapsed() < PENDING_FOR) else {
+                let Some((_, plan)) = pending else {
                     return Err(Error::Usage(format!(
                         "Nothing to confirm: run `{}import` with the file first (a preview \
                          is kept for 10 minutes).",
                         ctx.prefix
                     )));
                 };
-                let _ = at;
                 let summary = apply(
                     &plan,
                     &self.store,
