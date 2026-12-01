@@ -80,7 +80,8 @@ impl FluxerVoiceConnection {
             livekit::webrtc::audio_source::RtcAudioSource::Native(source.clone()),
         );
 
-        room.local_participant()
+        let published = room
+            .local_participant()
             .publish_track(
                 LocalTrack::Audio(track),
                 TrackPublishOptions {
@@ -88,7 +89,13 @@ impl FluxerVoiceConnection {
                     ..Default::default()
                 },
             )
-            .await?;
+            .await;
+        // botsu patch: a LiveKit room has no Drop, so close it if joining fails here; otherwise
+        // its WebRTC session keeps running with nobody holding it.
+        if let Err(e) = published {
+            let _ = room.close().await;
+            return Err(e.into());
+        }
 
         Ok(Self { room, audio_source: source })
     }

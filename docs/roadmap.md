@@ -273,6 +273,10 @@ Changed:
 - Fluxer voice joined LiveKit rooms with `auto_subscribe` on, so every other speaker's audio was
   received, decoded and copied every 10 ms for nothing. The vendored fluxer-rust now joins with
   it off (vendor/README.md).
+- LiveKit rooms have no Drop, so a room that was only dropped kept its whole WebRTC session
+  running. `FluxerVoice::leave` now closes the room through its own handle (the client's copy is
+  lost if Fluxer reconnected during a session), and a join that fails after connecting closes
+  its room (vendored fluxer-rust).
 - Import and structure previews nobody confirmed stayed in memory until a restart; they now
   expire when the pending map is used.
 - `tube`/`twitch`/`freegames list` shared one copy (`list_alerts`), which also splits long lists:

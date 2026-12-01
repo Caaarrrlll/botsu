@@ -838,7 +838,15 @@ impl VoiceAdapter for FluxerVoice {
 
     async fn leave(&self, guild_id: &str) -> botsu_core::Result<()> {
         self.stop_playback(guild_id);
-        self.conns.lock().await.remove(guild_id);
+        // Close the LiveKit room through our own handle. LiveKit rooms have no Drop: one that is
+        // only dropped keeps its whole WebRTC session (threads, buffers) running. The client's
+        // copy (closed in leave_voice) is gone if Fluxer reconnected while we were in voice.
+        let conn = self.conns.lock().await.remove(guild_id);
+        if let Some(conn) = conn {
+            if let Err(e) = conn.room.close().await {
+                tracing::debug!(guild_id, error = %e, "closing the LiveKit room");
+            }
+        }
         let ctx = self.context()?;
         ctx.leave_voice(guild_id)
             .await

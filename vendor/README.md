@@ -21,3 +21,6 @@ Drop the copy when an upstream release has these, and re-check the notes in CLAU
 - `src/voice/mod.rs`: `FluxerVoiceConnection::connect` joins with `auto_subscribe: false`. Upstream
   uses LiveKit's default, which receives and decodes every other speaker's audio (for
   `on_voice_receive`), costing CPU and memory while people talk; botsu never listens.
+- `src/voice/mod.rs`: `FluxerVoiceConnection::connect` closes the room when publishing the audio
+  track fails. LiveKit rooms have no Drop, so a dropped room kept its WebRTC session running.
+  (botsu's `FluxerVoice::leave` also closes the room through its own handle, for the same reason.)
