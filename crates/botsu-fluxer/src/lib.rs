@@ -950,7 +950,10 @@ impl EventHandler for Handler {
             .await;
     }
 
-    async fn on_message(&self, _ctx: Context, msg: Message) {
+    async fn on_message(&self, ctx: Context, msg: Message) {
+        // Every gateway session (also a resumed one, which sends no READY) has its own context;
+        // voice must use the current one, or joins go out on the old session's dead socket.
+        *self.voice.ctx.lock().unwrap_or_else(|p| p.into_inner()) = Some(ctx);
         let Some(message) = translate(msg, self.chat.platform()) else {
             return;
         };
