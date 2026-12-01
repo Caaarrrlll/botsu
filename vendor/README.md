@@ -18,3 +18,6 @@ Drop the copy when an upstream release has these, and re-check the notes in CLAU
   never drains ffmpeg's stderr while playing, can't pause or change the volume, and posts errors to
   a text channel. botsu pipes `yt-dlp -o -` into it, pauses it with the `paused` flag, scales each
   frame by `volume` (percent) and gets errors back from the task.
+- `src/voice/mod.rs`: `FluxerVoiceConnection::connect` joins with `auto_subscribe: false`. Upstream
+  uses LiveKit's default, which receives and decodes every other speaker's audio (for
+  `on_voice_receive`), costing CPU and memory while people talk; botsu never listens.

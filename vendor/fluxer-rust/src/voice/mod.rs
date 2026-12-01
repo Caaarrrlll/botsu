@@ -40,7 +40,12 @@ impl FluxerVoiceConnection {
         token: &str,
         ctx: Context,
     ) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> {
-        let (room, mut events) = Room::connect(url, token, Default::default()).await?;
+        // botsu patch: don't subscribe to other participants' audio. botsu only plays; with
+        // LiveKit's default (auto_subscribe) every speaker's audio was received, decoded and
+        // copied every 10 ms for nothing.
+        let mut options = livekit::RoomOptions::default();
+        options.auto_subscribe = false;
+        let (room, mut events) = Room::connect(url, token, options).await?;
         let room = Arc::new(room);
         tokio::spawn(async move {
             while let Some(event) = events.recv().await {
