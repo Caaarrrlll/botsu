@@ -83,7 +83,8 @@ Lavalink and their traces were removed from the server on 2026-12-01. botsu took
 2026-11-22 (template prefix blank). From now on the focus is improving botsu.
 Settings export/import is built (`transfer.rs`, `admin export|import`; docs/settings-migration.md;
 `transfer::SETTINGS` must list every `guild_settings` key, a test enforces it). Parked: Twitch EventSub, YouTube
-cookies, Stoat. Branch protection waits for the user's git flow. Keep docs/roadmap.md checkboxes
+cookies, Stoat, self-hosted Fluxer (container stopped), member rate limits, import extras (on hold
+until Stoat). Next feature after the live tests: XP and levels. Branch protection waits for the user's git flow. Keep docs/roadmap.md checkboxes
 up to date as work lands.
 
 ## Commands beyond the phases

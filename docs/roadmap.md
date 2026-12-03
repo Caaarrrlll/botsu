@@ -155,7 +155,7 @@ Small features that share one prerequisite: knowing who may run what.
 - [x] **Temp-ban:** `tempban <user> <duration> [reason]`. Expiry stored in the database; a task checks every 30 s from startup, so it catches up after downtime. Plus `timeout`/`untimeout` (max 28 days) and `bans`.
 - [x] Hierarchy checks: can't act on yourself, the server owner or the bot; the target must be below the moderator in botsu's levels and in role rank.
 - [ ] Live test on Discord and Fluxer: checklist in [testing.md](testing.md) section 7.
-- [ ] Optional: import existing cases from Red's config (only if they're worth keeping).
+- [x] ~~Optional: import existing cases from Red's config.~~ Dropped 2026-12-03: Red is removed.
 - [x] DM the member before an action (`set moddm on`, off by default) and `mute`/`unmute` with a mute role (`set muterole`), timed mutes lifted by the temp-ban task (migration 6); without a mute role, `mute` is a timeout. Live test in testing.md section 7.
 
 **Done when:** parity with Red's mod cog as used; a temp-ban survives a container restart and still expires on time.
@@ -194,14 +194,17 @@ Runbook: [cutover.md](cutover.md).
 - [x] Give it `$` (cutover.md step 2), 2026-11-22: template Command prefix cleared (blank = `$`). Red turned off; kicked from the server that had nothing configured. A `BOTSU_PREFIX=!` left in botsu.env would still win over the blank field.
 - [x] Move Tube/streams subscriptions and mod settings over (2026-11-22, all three Discord servers; from Red's cog settings: 5 Tube subscriptions, 5 Twitch alerts, volume 60. Red had no mod log, cases, custom commands, admin/mod roles or prefixes to move).
 - [x] Stop Red, then remove the Red container and Lavalink. Record memory before and after. Red stopped 2026-11-22 and kept a week as rollback (idle: Red 376 MiB, botsu 34 MiB). After the week: delete Red's Discord application (removes it from all servers, no `$leave` needed; irreversible), then the container, Lavalink and their appdata. Done 2026-12-01: Red, Lavalink and their traces removed from the server.
-- [ ] Update the server notes (template snapshot, env file location, update procedure).
+- [ ] Update the server notes (template snapshot, env file location, update procedure). Handover
+  written 2026-12-03 in the private ops notes (`botsu-notes-handover.md`).
 - [x] Export/import a server's setup between any two servers, Discord or Fluxer (`admin export`, `admin import` + file → preview → `confirm`; `--replace`, `map old = new`). No user data. `transfer.rs`; plan and details: [settings-migration.md](settings-migration.md). Live test: testing.md section 9. Live-tested 2026-12-01.
-- [ ] Optional, later: `import --create-channels`, and `import from <platform> <server>` within one botsu.
+- [ ] On hold (2026-12-03) until and if Stoat is explored: `import --create-channels`, and
+  `import from <platform> <server>` within one botsu. Not needed for Discord → Fluxer:
+  `admin structure` and Discord's own server templates cover channels and roles.
 - [x] Server structure copy, Discord → Fluxer (`admin structure export|import|confirm|cancel`, results by DM): roles, categories, channels, per-role channel overrides, name/icon/banner. No members. `structure.rs`; live test: testing.md section 10. Live-tested 2026-12-01.
 
 **Done when:** Red is gone and nobody noticed.
 
-## Later: XP and levels (planned, needs fine-tuning before building)
+## Next: XP and levels (after the live tests, or earlier if the user says so)
 
 Members earn XP by chatting and using the bot, and level up with an announcement. **Opt-in per
 server**: off until an admin or mod turns it on.
@@ -232,7 +235,7 @@ server**: off until an admin or mod turns it on.
 - [ ] **Commands for members:** `rank [@user]` (level, XP to next level, the counts above) and
   `leaderboard` (top 10 in this server).
 
-## Later: rate limits for members (planned)
+## Parked: rate limits for members (until spam becomes a problem; decided 2026-12-03)
 
 Stops a member from flooding a server with alerts. Mods, admins, the server owner and bot owners
 are exempt.
