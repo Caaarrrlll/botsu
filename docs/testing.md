@@ -210,7 +210,7 @@ is skipped and listed. Nothing already published or already live is posted.
 | `!tube mention <name> @role` pings the role on the next alert; a non-mod is refused; `everyone` needs admin | | set and listed ✅ 2026-11-20; next alert pending |
 | Same source in two channels: `!tube remove <name> #one` removes only that one | ✅ 2026-12-03 (with `twitch remove … #channel`) | |
 | Next alert is botsu's embed: large image, title links to the video/stream, no second preview; Twitch image is the live frame | | |
-| `!set embeds off`: the next alert is plain text with the app's preview again; `on` brings the embed back | | set 2026-12-03; next alert pending |
+| `!set embeds off`: the next alert is plain text with the app's preview again; `on` brings the embed back | plain text ✅ 2026-12-03 (free games post); `on` not retried yet | set 2026-12-03; next alert pending |
 | A streamer going live is posted once (within ~2 min), not again on restart | ✅ 2026-11-20 (posted; restart while live not checked) | ✅ 2026-11-20 (posted; restart while live not checked) |
 | `!twitch list` with names containing `_` (e.g. `Streamer_`) shows them as typed, no stray italics | ✅ 2026-12-03 | ✅ 2026-12-03 |
 
@@ -439,7 +439,7 @@ Subscribed 2026-11-27. First post 2026-12-02 16:32 SAST on Discord and Fluxer (o
 | A restart doesn't post it again | |
 | `$freegames mention @role` puts the role above the next embed; `$freegames message epic = {title} is free!` replaces the text | |
 | `$freegames remove steam` leaves Epic and GOG | |
-| `$set embeds off`: a plain-text post with the link instead | |
+| `$set embeds off`: a plain-text post with the link instead | ✅ 2026-12-03 (Discord, Epic: MAFIA HOTEL) |
 | Works the same on Fluxer | ✅ 2026-12-02 (official Fluxer) |
 
 ## 13. Autorole
