@@ -266,6 +266,14 @@ Checks during the trial:
 - [ ] Idle memory recorded right after the update, then every few days (`ssh unraid-ro stats`).
   Before the review: ~16 MiB after a start, ~54 MiB after 3.4 days with music sessions.
   - 2026-12-01 19:59, just started: 19.04 MiB
+  - 2026-12-02 14:39, idle (no music): 45.03 MiB
+  - 2026-12-03 14:05, idle (no music): 43.82 MiB. **Plateau, not a leak:** it settles in the
+    first hours (caches, TLS connections, allocator reserves, first polls, the daily yt-dlp run)
+    and then stays flat. The "~16 MiB" baseline was a just-started reading and too low; the
+    realistic idle baseline is **~44–45 MiB** (Discord + 2 Fluxer instances, one of them retrying).
+    Docker's `MEM USAGE` also counts the container's recently used file cache (yt-dlp, ffmpeg,
+    Deno after they ran), so readings jump after music and settle later. What remains to check:
+    memory returns to ~45 MiB after Fluxer music sessions instead of creeping up.
 - [x] `docker logs botsu` has no colour codes (checked 2026-12-01).
 - [ ] Fluxer music, a few times: plays while people talk in the channel, leaves by itself after
   the idle timeout, memory drops back afterwards.
