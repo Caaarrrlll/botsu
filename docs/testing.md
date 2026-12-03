@@ -196,23 +196,23 @@ is skipped and listed. Nothing already published or already live is posted.
 | Test | Discord | Fluxer |
 |---|---|---|
 | Any member can `!tube add`, `!tube list` and `!tube remove` | | `add` ✅ 2026-11-20 |
-| Non-owner `!tube import` and `!tube shorts` get "Only bot owners can do that" with their ID | | ✅ 2026-12-03 (official Fluxer ID not in BOTSU_OWNERS) |
+| Non-owner `!tube import` and `!tube shorts` get "Only bot owners can do that" with their ID | ✅ 2026-12-03 (`tube import`, test account) | ✅ 2026-12-03 (official Fluxer ID not in BOTSU_OWNERS) |
 | `!tube add @SomeChannel` replies with the channel name and latest video, no flood of old videos | | ✅ 2026-11-20 (IDs and @handle) |
 | A new Short is not posted; after `!tube shorts <name> on` it is | | none posted with Shorts off (2026-12-03); `on` not tried yet |
 | A live stream posts "is live on YouTube"; a scheduled one posts only when it starts | live ✅ 2026-11-20 (scheduled not checked) | live ✅ 2026-11-20 (scheduled not checked) |
-| `!tube add <link> #other-channel` posts the notice in the other channel | | ✅ 2026-12-03 (with `twitch add … #channel`) |
+| `!tube add <link> #other-channel` posts the notice in the other channel | ✅ 2026-12-03 (with `twitch add … #channel`) | ✅ 2026-12-03 (with `twitch add … #channel`) |
 | `!tube list` shows it; `!tube remove <name>` removes it | | |
 | `!tube import` and `!twitch import` with the old bot's list: summary shows added / skipped | | empty `tube import` shows the usage ✅ 2026-12-03 |
 | A new upload appears within ~20 min (YouTube caches the feed up to ~15 min) | ✅ 2026-11-20: twice (once 2 min after Red, once before Red) | ✅ 2026-11-20 |
 | Restarting the bot doesn't repost anything | ✅ 2026-11-20 | ✅ 2026-11-20 |
-| `!twitch add <streamer>` says live/offline correctly | | ✅ 2026-12-03 (offline and live, live one not announced) |
-| `!tube message <name> = …` changes the next alert's text; `!tube list` shows "custom text"; `off` restores it | | ✅ 2026-12-03 (next alert used the custom text) |
+| `!twitch add <streamer>` says live/offline correctly | offline ✅ 2026-12-03; unknown name refused ✅ | ✅ 2026-12-03 (offline and live, live one not announced) |
+| `!tube message <name> = …` changes the next alert's text; `!tube list` shows "custom text"; `off` restores it | ✅ 2026-12-03 | ✅ 2026-12-03 (next alert used the custom text) |
 | `!tube mention <name> @role` pings the role on the next alert; a non-mod is refused; `everyone` needs admin | | set and listed ✅ 2026-11-20; next alert pending |
-| Same source in two channels: `!tube remove <name> #one` removes only that one | | ✅ 2026-12-03 (with `twitch remove … #channel`) |
+| Same source in two channels: `!tube remove <name> #one` removes only that one | ✅ 2026-12-03 (with `twitch remove … #channel`) | ✅ 2026-12-03 (with `twitch remove … #channel`) |
 | Next alert is botsu's embed: large image, title links to the video/stream, no second preview; Twitch image is the live frame | | |
-| `!set embeds off`: the next alert is plain text with the app's preview again; `on` brings the embed back | | plain text ✅ 2026-12-03 (free games post); `on` not retried yet |
+| `!set embeds off`: the next alert is plain text with the app's preview again; `on` brings the embed back | set 2026-12-03; next alert pending | plain text ✅ 2026-12-03 (free games post); `on` not retried yet |
 | A streamer going live is posted once (within ~2 min), not again on restart | ✅ 2026-11-20 (posted; restart while live not checked) | ✅ 2026-11-20 (posted; restart while live not checked) |
-| `!twitch list` with names containing `_` (e.g. `Streamer_`) shows them as typed, no stray italics | | ✅ 2026-12-03 |
+| `!twitch list` with names containing `_` (e.g. `Streamer_`) shows them as typed, no stray italics | ✅ 2026-12-03 | ✅ 2026-12-03 |
 
 Quick way to see an alert without waiting for a real upload: subscribe to a channel that posts
 often (news channels upload many times a day), or to a big streamer who's about to go live.
@@ -435,7 +435,7 @@ Subscribed 2026-11-27. First post 2026-12-02 16:32 SAST on Discord and Fluxer (o
 | `$freegames add #channel` posts a notice there and replies with what's free right now (not posted) | |
 | `$freegames list` shows Epic Games Store, Steam and GOG → the channel | |
 | A member without a mod or admin role gets "You need to be mod" for every `$freegames` subcommand, and help doesn't list it | |
-| A new free game (Epic changes Thursdays) posts an embed: store, "Free Game: <name>", Price with the old price struck out, Free until, the art; no text above it | ✅ 2026-12-02 (GOG, Discord and Fluxer) |
+| A new free game (Epic changes Thursdays) posts an embed: store, "Free Game: <name>", Price with the old price struck out, Free until, the art; no text above it | ✅ 2026-12-02/03: GOG and Epic on Discord and Fluxer |
 | A restart doesn't post it again | |
 | `$freegames mention @role` puts the role above the next embed; `$freegames message epic = {title} is free!` replaces the text | |
 | `$freegames remove steam` leaves Epic and GOG | |
