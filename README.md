@@ -26,7 +26,7 @@ release: [v0.1.0](https://github.com/Caaarrrlll/botsu/releases/tag/v0.1.0).
 | Area | State |
 |---|---|
 | Alerts (YouTube, Twitch) | live on both platforms |
-| Free games (Epic, Steam, GOG) | built; waiting for the first new giveaway |
+| Free games (Epic, Steam, GOG) | live on Discord (first post 2026-12-02) |
 | Music | live on both platforms, volume included |
 | Server tools | built; `cleanup`, autorole and `admin structure` live-tested, the rest pending |
 | Moderation | built; live test pending |

@@ -76,7 +76,7 @@ Unraid template on the server matches deploy/unraid/my-botsu.xml (migrated 2026-
 Live-tested: alerts (testing.md 5: uploads, YouTube live, Twitch live, no reposts, on both platforms),
 `cleanup messages`, music playback and volume on both platforms, help layout, phase 0 voice, alert
 mentions, export/import, `admin structure`, autorole (2026-12-01). Still to test: the rest of server
-tools (6), moderation (7, incl. mute/moddm), custom commands, free games (no new giveaway yet), the
+tools (6), moderation (7, incl. mute/moddm), custom commands, free games on Fluxer (Discord posted 2026-12-02), the
 Fluxer API spike (needs a second account). Keep README.md's Status section current too.
 Cutover (phase 7, docs/cutover.md): Red's setup was migrated and Red stopped on 2026-11-22; Red,
 Lavalink and their traces were removed from the server on 2026-12-01. botsu took over `$` on
