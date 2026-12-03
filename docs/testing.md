@@ -428,19 +428,19 @@ Settings: `FLUXER_URL` / `FLUXER_TOKEN` for the self-hosted instance as before, 
 
 ## 12. Free games
 
-Subscribed 2026-11-27. First post 2026-12-02 16:32 SAST on Discord: GOG, Overclocked: A History of Violence.
+Subscribed 2026-11-27. First post 2026-12-02 16:32 SAST on Discord and Fluxer (official): GOG, Overclocked: A History of Violence.
 
 | Test | Result |
 |---|---|
 | `$freegames add #channel` posts a notice there and replies with what's free right now (not posted) | |
 | `$freegames list` shows Epic Games Store, Steam and GOG → the channel | |
 | A member without a mod or admin role gets "You need to be mod" for every `$freegames` subcommand, and help doesn't list it | |
-| A new free game (Epic changes Thursdays) posts an embed: store, "Free Game: <name>", Price with the old price struck out, Free until, the art; no text above it | ✅ 2026-12-02 (GOG, Discord) |
+| A new free game (Epic changes Thursdays) posts an embed: store, "Free Game: <name>", Price with the old price struck out, Free until, the art; no text above it | ✅ 2026-12-02 (GOG, Discord and Fluxer) |
 | A restart doesn't post it again | |
 | `$freegames mention @role` puts the role above the next embed; `$freegames message epic = {title} is free!` replaces the text | |
 | `$freegames remove steam` leaves Epic and GOG | |
 | `$set embeds off`: a plain-text post with the link instead | |
-| Works the same on Fluxer | |
+| Works the same on Fluxer | ✅ 2026-12-02 (official Fluxer) |
 
 ## 13. Autorole
 
