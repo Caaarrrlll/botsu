@@ -205,7 +205,7 @@ is skipped and listed. Nothing already published or already live is posted.
 | `!tube import` and `!twitch import` with the old bot's list: summary shows added / skipped | | empty `tube import` shows the usage ✅ 2026-12-03 |
 | A new upload appears within ~20 min (YouTube caches the feed up to ~15 min) | ✅ 2026-11-20: twice (once 2 min after Red, once before Red) | ✅ 2026-11-20 |
 | Restarting the bot doesn't repost anything | ✅ 2026-11-20 | ✅ 2026-11-20 |
-| `!twitch add <streamer>` says live/offline correctly | offline ✅ 2026-12-03; unknown name refused ✅ | ✅ 2026-12-03 (offline and live, live one not announced) |
+| `!twitch add <streamer>` says live/offline correctly | offline and live ✅ 2026-12-03 (live one not announced); unknown name refused ✅ | ✅ 2026-12-03 (offline and live, live one not announced) |
 | `!tube message <name> = …` changes the next alert's text; `!tube list` shows "custom text"; `off` restores it | ✅ 2026-12-03 | ✅ 2026-12-03 (next alert used the custom text) |
 | `!tube mention <name> @role` pings the role on the next alert; a non-mod is refused; `everyone` needs admin | | set and listed ✅ 2026-11-20; next alert pending |
 | Same source in two channels: `!tube remove <name> #one` removes only that one | ✅ 2026-12-03 (with `twitch remove … #channel`) | ✅ 2026-12-03 (with `twitch remove … #channel`) |
