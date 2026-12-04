@@ -196,7 +196,7 @@ is skipped and listed. Nothing already published or already live is posted.
 | Test | Discord | Fluxer |
 |---|---|---|
 | Any member can `!tube add`, `!tube list` and `!tube remove` | | `add` ✅ 2026-11-20 |
-| Non-owner `!tube import` and `!tube shorts` get "Only bot owners can do that" with their ID | ✅ 2026-12-03 (`tube import`, test account) | ✅ 2026-12-03 (official Fluxer ID not in BOTSU_OWNERS) |
+| A non-admin's `!tube import` and `!tube shorts` get "You need to be an admin"; an admin of that server (no BOTSU_OWNERS entry) can use them | | |
 | `!tube add @SomeChannel` replies with the channel name and latest video, no flood of old videos | | ✅ 2026-11-20 (IDs and @handle) |
 | A new Short is not posted; after `!tube shorts <name> on` it is | | none posted with Shorts off (2026-12-03); `on` not tried yet |
 | A live stream posts "is live on YouTube"; a scheduled one posts only when it starts | live ✅ 2026-11-20 (scheduled not checked) | live ✅ 2026-11-20 (scheduled not checked) |

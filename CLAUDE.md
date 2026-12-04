@@ -42,8 +42,9 @@ schema, adapter trait or alert rules change.
 - Adapters call `bot.register_chat(..)` once connected so pollers can post; `bot.chat(platform)`.
 - Permissions (phase 4): bot owner > server owner > admin > mod > everyone; `Command::level()`, checked in
   `Bot::handle_message`; details in docs/architecture.md. Alert commands (user decision, lax): add/list/remove
-  anyone; import and tube shorts
-  bot owners only (`ctx.require_owner()`, `BOTSU_OWNERS`). Phase 4 adds roles.
+  anyone; message/mention mods; import and tube shorts admins of that server. Levels are worked out
+  per message for the server it came from. `BOTSU_OWNERS` outranks everyone on every server (user
+  choice, 2026-12-04) and alone unlocks `music test|where|update`; admins/mods are per-server roles.
 - Config: env vars first, then `<data dir>/botsu.env` (auto-created on first start; bot waits for a token).
   Docker entrypoint fixes `/data` ownership and drops to PUID:PGID (99:100). Image: `caaarrrlll/botsu:latest`,
   published by .github/workflows/ci.yml on push to master (secret DOCKERHUB_TOKEN; the Docker Hub

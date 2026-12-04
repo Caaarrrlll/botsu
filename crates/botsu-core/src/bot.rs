@@ -271,12 +271,8 @@ impl Bot {
         let level = if cmd.level() > Level::Everyone || cmd.needs_level() {
             let level = self.level_of(&*chat, &message).await;
             if level < cmd.level() {
-                let text = format!(
-                    "You need to be {} to use `{}{}`.",
-                    cmd.level(),
-                    prefix,
-                    name
-                );
+                let what = format!("{prefix}{name}");
+                let text = crate::command::level_refusal(cmd.level(), &what, &message);
                 let _ = chat.send_message(&channel_id, &text).await;
                 return;
             }

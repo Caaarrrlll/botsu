@@ -442,8 +442,8 @@ fn import_summary(kind: &str, added: &[String], existing: &[String], failed: &[S
     }
 }
 
-// Permissions (kept lax for now, phase 4 adds roles): add, list and remove are open to anyone;
-// import and `tube shorts` need a bot owner (ctx.require_owner(), BOTSU_OWNERS).
+// Permissions: add, list and remove are open to anyone; message and mention need a mod;
+// import and `tube shorts` need an admin of this server (they only ever touch this server).
 
 fn scope(ctx: &CommandContext) -> Scope<'_> {
     Scope::of(ctx.message.guild_id.as_deref(), &ctx.message.channel_id)
@@ -598,7 +598,7 @@ impl TubeCommand {
     }
 
     async fn import(&self, ctx: &CommandContext, body: &str, forced: Option<&str>) -> Result<()> {
-        ctx.require_owner()?;
+        require(ctx, Level::Admin)?;
         let groups = import::parse_youtube(body);
         if groups.is_empty() {
             return Err(Error::Usage(format!(
@@ -697,9 +697,9 @@ impl TubeCommand {
     }
 
     /// `shorts <name | channel ID> on|off`: whether that channel's Shorts are posted too.
-    /// Bot owners only.
+    /// Admins of this server.
     async fn shorts(&self, ctx: &CommandContext, args: &str) -> Result<()> {
-        ctx.require_owner()?;
+        require(ctx, Level::Admin)?;
         let (source, setting) = args
             .trim()
             .rsplit_once(char::is_whitespace)
@@ -986,7 +986,7 @@ impl TwitchCommand {
     }
 
     async fn import(&self, ctx: &CommandContext, body: &str, forced: Option<&str>) -> Result<()> {
-        ctx.require_owner()?;
+        require(ctx, Level::Admin)?;
         let client = self.client()?;
         let (groups, skipped_words) = import::parse_twitch(body);
         if groups.is_empty() {

@@ -284,7 +284,9 @@ everyone.
 | `mod warnings` | everyone for themselves; mod for others |
 | `admin addrole`, `removerole`, `announce` | admin (roles with Administrator: server owner) |
 | `set` | server owner |
-| `tube`/`twitch import`, `tube shorts`, `music` | bot owner (`ctx.require_owner()` / `level()`) |
+| `tube`/`twitch import`, `tube shorts` | admin of that server |
+| `music test`, `where`, `update` | bot owner (host diagnostics; the refusal shows the user's ID for `BOTSU_OWNERS`) |
+| everything | bot owner (`BOTSU_OWNERS`): above the server owner on every server botsu is in, by user choice |
 
 **Groups** (`command::Group`): `mod` (alias `moderation`) holds cleanup and the moderation
 commands, `admin` holds addrole/removerole/announce, `music` the voice commands. Each subcommand

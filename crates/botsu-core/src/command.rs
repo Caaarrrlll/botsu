@@ -85,19 +85,6 @@ impl CommandContext {
             }
         }
     }
-
-    /// Stops the command unless the author is a bot owner. The reply includes the author's
-    /// ID, so setting up `BOTSU_OWNERS` doesn't need developer mode to find it.
-    pub fn require_owner(&self) -> Result<()> {
-        if self.is_owner {
-            return Ok(());
-        }
-        Err(Error::Usage(format!(
-            "Only bot owners can do that. (Your {} user ID is `{}`; the bot's host can add it \
-             to BOTSU_OWNERS.)",
-            self.message.platform, self.message.author.id
-        )))
-    }
 }
 
 #[async_trait]
@@ -175,6 +162,19 @@ impl Group {
             .collect();
         usage_block(self.title, &format!("{}{}", ctx.prefix, self.name), &subs)
     }
+}
+
+/// The reply when someone's level is too low for `what` (a command as typed). For bot-owner
+/// commands it includes their user ID, so setting up `BOTSU_OWNERS` doesn't need developer mode.
+pub(crate) fn level_refusal(needed: Level, what: &str, message: &IncomingMessage) -> String {
+    let mut text = format!("You need to be {needed} to use `{what}`.");
+    if needed == Level::BotOwner {
+        text.push_str(&format!(
+            " (Your {} user ID is `{}`; the bot's host can add it to BOTSU_OWNERS.)",
+            message.platform, message.author.id
+        ));
+    }
+    text
 }
 
 /// How long one reply may be. Discord's limit is 2000 characters; this leaves room for a
@@ -273,11 +273,11 @@ impl Command for Group {
             )));
         };
         if ctx.level < cmd.level() {
-            return Err(Error::Usage(format!(
-                "You need to be {} to use `{}{} {sub}`.",
+            let what = format!("{}{} {sub}", ctx.prefix, self.name);
+            return Err(Error::Usage(level_refusal(
                 cmd.level(),
-                ctx.prefix,
-                self.name
+                &what,
+                &ctx.message,
             )));
         }
         ctx.prefix = format!("{}{} ", ctx.prefix, self.name);

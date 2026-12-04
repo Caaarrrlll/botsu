@@ -86,7 +86,7 @@ async fn main() -> Result<()> {
     let mod_tools = ModTools::new(store.clone(), permissions);
     bot.register(moderation::group(&mod_tools));
     if !bot.has_owners() {
-        tracing::warn!("BOTSU_OWNERS is empty: nobody can run tube/twitch import or tube shorts. Run one to see your user ID.");
+        tracing::warn!("BOTSU_OWNERS is empty: nobody can run music test/where/update. Run one to see your user ID.");
     }
     bot.register(TubeCommand::new(
         store.clone(),

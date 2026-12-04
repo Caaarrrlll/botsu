@@ -1620,4 +1620,38 @@ Reason: spam"
         bot.member_joined(&chat, "g", "31", true).await;
         assert_eq!(chat.actions(), vec!["addrole 30 modr"]);
     }
+
+    /// `tube import` and `tube shorts` are for admins of the server the command came from:
+    /// a regular member is refused, an admin there gets past the check (no BOTSU_OWNERS needed).
+    #[tokio::test]
+    async fn alert_imports_and_shorts_need_a_server_admin() {
+        let store = Arc::new(Store::open_in_memory().unwrap());
+        let perms = Arc::new(Permissions::new(store.clone()));
+        let tools = ModTools::new(store.clone(), perms.clone());
+        let mut bot = Bot::new("!", Vec::<String>::new());
+        bot.set_permissions(perms);
+        bot.register(crate::alerts::TubeCommand::new(
+            store.clone(),
+            reqwest::Client::new(),
+            None,
+        ));
+        let chat = Arc::new(FakeChat::default());
+        let bot = Arc::new(bot);
+        bot.register_chat(chat.clone());
+        let s = Setup {
+            bot,
+            chat,
+            store,
+            tools,
+        };
+        for cmd in ["!tube shorts somechannel on", "!tube import"] {
+            let member = s.say("30", cmd).await;
+            assert!(
+                member.contains("You need to be an admin"),
+                "{cmd}: {member}"
+            );
+            let admin = s.say("20", cmd).await;
+            assert!(!admin.contains("You need to be"), "{cmd}: {admin}");
+        }
+    }
 }
