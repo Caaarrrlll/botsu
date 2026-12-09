@@ -277,10 +277,12 @@ Checks during the trial:
     memory returns to ~45 MiB after Fluxer music sessions instead of creeping up.
   - 2026-12-09 09:50, idle, 3.2 days after a restart on 2026-12-06 (image `2df6205`), no music
     since: 48.16 MiB. Still flat.
+  - 2026-12-09 ~10:20, right after Discord music and its idle leave: 72.31 MiB (includes the file
+    cache of ffmpeg/yt-dlp/Deno); recheck after it settles.
 - [x] `docker logs botsu` has no colour codes (checked 2026-12-01).
 - [ ] Fluxer music, a few times: plays while people talk in the channel, leaves by itself after
   the idle timeout, memory drops back afterwards.
-- [ ] Discord music still plays and leaves.
+- [x] Discord music still plays and leaves (2026-12-09: idle leave after 10 minutes, in the log).
 - [x] `tube list` / `twitch list` / `freegames list` still look the same (checked 2026-12-09).
 - [ ] By 2026-12-15: no problems → tick this section and drop the rollback note; memory still
   climbing while idle → try `MALLOC_ARENA_MAX=2` in the image.
