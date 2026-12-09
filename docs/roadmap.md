@@ -281,7 +281,7 @@ Checks during the trial:
 - [ ] Fluxer music, a few times: plays while people talk in the channel, leaves by itself after
   the idle timeout, memory drops back afterwards.
 - [ ] Discord music still plays and leaves.
-- [ ] `tube list` / `twitch list` / `freegames list` still look the same.
+- [x] `tube list` / `twitch list` / `freegames list` still look the same (checked 2026-12-09).
 - [ ] By 2026-12-15: no problems → tick this section and drop the rollback note; memory still
   climbing while idle → try `MALLOC_ARENA_MAX=2` in the image.
 
