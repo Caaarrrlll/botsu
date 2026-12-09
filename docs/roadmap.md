@@ -275,6 +275,8 @@ Checks during the trial:
     Docker's `MEM USAGE` also counts the container's recently used file cache (yt-dlp, ffmpeg,
     Deno after they ran), so readings jump after music and settle later. What remains to check:
     memory returns to ~45 MiB after Fluxer music sessions instead of creeping up.
+  - 2026-12-09 09:50, idle, 3.2 days after a restart on 2026-12-06 (image `2df6205`), no music
+    since: 48.16 MiB. Still flat.
 - [x] `docker logs botsu` has no colour codes (checked 2026-12-01).
 - [ ] Fluxer music, a few times: plays while people talk in the channel, leaves by itself after
   the idle timeout, memory drops back afterwards.
