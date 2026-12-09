@@ -342,7 +342,7 @@ with its version. It's saved in `/data/bin`, so later starts skip the download.
 |---|---|---|
 | Log shows `yt-dlp ready` with a version | | |
 | `!music play never gonna give you up` joins and posts "Now playing …"; you hear it | ✅ 2026-11-22 | ✅ 2026-11-19 |
-| Two more `!music play …`: "Queued … at position n"; `!music queue` lists them | | |
+| Two more `!music play …`: "Queued … at position n"; `!music queue` lists them | | queued ✅ 2026-12-09 |
 | `!music pause`, wait a minute, `!music resume`: it carries on where it stopped; `!music now` says "(paused)" while paused | | ✅ |
 | `!music volume 30` while playing: quieter right away; the next track is quiet too; `!music volume` says 30%; still 30% after a container restart; `!music volume 100` back to normal | ✅ 2026-12-01 | |
 | `!music skip` moves to the next track; the next one starts by itself when one ends | | |

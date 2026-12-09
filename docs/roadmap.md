@@ -279,6 +279,9 @@ Checks during the trial:
     since: 48.16 MiB. Still flat.
   - 2026-12-09 ~10:20, right after Discord music and its idle leave: 72.31 MiB (includes the file
     cache of ffmpeg/yt-dlp/Deno); recheck after it settles.
+  - 2026-12-09 10:56, Fluxer playing (queue of 3): 257.8 MiB. The container total, so it
+    includes the ffmpeg, yt-dlp and Deno processes; same range as 2026-11-22 (251.8 MiB with
+    both platforms playing). The check is the reading after the idle leave.
 - [x] `docker logs botsu` has no colour codes (checked 2026-12-01).
 - [ ] Fluxer music, a few times: plays while people talk in the channel, leaves by itself after
   the idle timeout, memory drops back afterwards.
