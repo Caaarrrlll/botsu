@@ -33,7 +33,7 @@ Last updated: 2026-11-18. Background and measurements: [handover.md](handover.md
 | 4 | Server tools | S–M | Permissions, cleanup, admin (roles, announcements) |
 | 5 | Moderation | M | Kick, ban, temp-ban, timeout, warnings, mod-log cases |
 | 6 | Music | L | Play, queue, skip, now-playing on Discord voice and Fluxer (LiveKit) |
-| 7 | Cutover | S | Red retired |
+| 7 | Cutover | S | Red retired (done 2026-12-09) |
 | ★ | Stoat (bonus) | M | Stoat chat adapter; music reuses the LiveKit voice adapter |
 
 Phase 0 has no strict order relative to 1: run the spikes early because their answers can move or cut later phases (especially music).
@@ -194,15 +194,13 @@ Runbook: [cutover.md](cutover.md).
 - [x] Give it `$` (cutover.md step 2), 2026-11-22: template Command prefix cleared (blank = `$`). Red turned off; kicked from the server that had nothing configured. A `BOTSU_PREFIX=!` left in botsu.env would still win over the blank field.
 - [x] Move Tube/streams subscriptions and mod settings over (2026-11-22, all three Discord servers; from Red's cog settings: 5 Tube subscriptions, 5 Twitch alerts, volume 60. Red had no mod log, cases, custom commands, admin/mod roles or prefixes to move).
 - [x] Stop Red, then remove the Red container and Lavalink. Record memory before and after. Red stopped 2026-11-22 and kept a week as rollback (idle: Red 376 MiB, botsu 34 MiB). After the week: delete Red's Discord application (removes it from all servers, no `$leave` needed; irreversible), then the container, Lavalink and their appdata. Done 2026-12-01: Red, Lavalink and their traces removed from the server.
-- [ ] Update the server notes (template snapshot, env file location, update procedure). Handover
-  written 2026-12-03 in the private ops notes (`botsu-notes-handover.md`).
+- [x] Update the server notes (template snapshot, env file location, update procedure). Done by
+  2026-12-06 in the private ops notes (botsu section, CHANGELOG entry, snapshot refreshed).
 - [x] Export/import a server's setup between any two servers, Discord or Fluxer (`admin export`, `admin import` + file → preview → `confirm`; `--replace`, `map old = new`). No user data. `transfer.rs`; plan and details: [settings-migration.md](settings-migration.md). Live test: testing.md section 9. Live-tested 2026-12-01.
-- [ ] On hold (2026-12-03) until and if Stoat is explored: `import --create-channels`, and
-  `import from <platform> <server>` within one botsu. Not needed for Discord → Fluxer:
-  `admin structure` and Discord's own server templates cover channels and roles.
 - [x] Server structure copy, Discord → Fluxer (`admin structure export|import|confirm|cancel`, results by DM): roles, categories, channels, per-role channel overrides, name/icon/banner. No members. `structure.rs`; live test: testing.md section 10. Live-tested 2026-12-01.
 
-**Done when:** Red is gone and nobody noticed.
+**Done when:** Red is gone and nobody noticed. **Done 2026-12-09.** The import extras that were
+listed here moved to the Stoat section (on hold).
 
 ## Next: XP and levels (after the live tests, or earlier if the user says so)
 
@@ -349,6 +347,10 @@ Next: watch idle memory with `ssh unraid-ro stats` after this reaches the server
 climbs without music, try `MALLOC_ARENA_MAX=2` in the image.
 
 ## Bonus: Stoat
+
+- [ ] On hold (2026-12-03) until and if Stoat is explored: `import --create-channels`, and
+  `import from <platform> <server>` within one botsu. Not needed for Discord → Fluxer:
+  `admin structure` and Discord's own server templates cover channels and roles.
 
 Only after phase 6, and only if the community wants it.
 
