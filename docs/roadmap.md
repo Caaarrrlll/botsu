@@ -282,6 +282,11 @@ Checks during the trial:
   - 2026-12-09 10:56, Fluxer playing (queue of 3): 257.8 MiB. The container total, so it
     includes the ffmpeg, yt-dlp and Deno processes; same range as 2026-11-22 (251.8 MiB with
     both platforms playing). The check is the reading after the idle leave.
+  - 2026-12-09 11:19 Fluxer idle leave (in the log). Sampled every 2 min until 11:40:
+    steady at 190–191 MiB (Discord earlier the same day: 72 MiB after its leave). First Fluxer
+    voice session since the restart, so possibly LiveKit/WebRTC's one-time runtime plus retained
+    allocator memory. Next: reading the next morning without music; if still ~190, a second
+    Fluxer session (same ~190 = one-time cost, try `MALLOC_ARENA_MAX=2`; ~300+ = per-session leak).
 - [x] `docker logs botsu` has no colour codes (checked 2026-12-01).
 - [ ] Fluxer music, a few times: plays while people talk in the channel, leaves by itself after
   the idle timeout, memory drops back afterwards.
