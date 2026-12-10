@@ -264,7 +264,7 @@ change.
 Checks during the trial:
 
 - [x] Image updated on the server: 2026-12-01 19:59 SAST (`c353dd1`).
-- [ ] Idle memory recorded right after the update, then every few days (`ssh unraid-ro stats`).
+- [x] Idle memory recorded right after the update, then every few days (`ssh unraid-ro stats`).
   Before the review: ~16 MiB after a start, ~54 MiB after 3.4 days with music sessions.
   - 2026-12-01 19:59, just started: 19.04 MiB
   - 2026-12-02 14:39, idle (no music): 45.03 MiB
@@ -287,9 +287,13 @@ Checks during the trial:
     voice session since the restart, so possibly LiveKit/WebRTC's one-time runtime plus retained
     allocator memory. Next: reading the next morning without music; if still ~190, a second
     Fluxer session (same ~190 = one-time cost, try `MALLOC_ARENA_MAX=2`; ~300+ = per-session leak).
+  - 2026-12-10 08:06, after a second Fluxer session (idle leave 2026-12-09 19:10) and a quiet
+    night: **53.78 MiB**. The ~190 MiB was temporary and is released again; no per-session leak.
+    `MALLOC_ARENA_MAX` not needed.
 - [x] `docker logs botsu` has no colour codes (checked 2026-12-01).
-- [ ] Fluxer music, a few times: plays while people talk in the channel, leaves by itself after
-  the idle timeout, memory drops back afterwards.
+- [x] Fluxer music, a few times: plays while people talk in the channel, leaves by itself after
+  the idle timeout, memory drops back afterwards. (2026-12-09: two sessions, both idle leaves in the
+  log; memory back to ~54 MiB the next morning.)
 - [x] Discord music still plays and leaves (2026-12-09: idle leave after 10 minutes, in the log).
 - [x] `tube list` / `twitch list` / `freegames list` still look the same (checked 2026-12-09).
 - [ ] By 2026-12-15: no problems → tick this section and drop the rollback note; memory still
