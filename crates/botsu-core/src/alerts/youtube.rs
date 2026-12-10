@@ -327,10 +327,46 @@ pub async fn resolve_channel(
             None => Err(format!("YouTube has no channel /user/{name}")),
         };
     }
+    // youtube.com/<name> and youtube.com/c/<name>: older custom links. The API can't look
+    // those up, but the name is almost always the channel's handle or its old username.
+    if let Some(name) = custom_name(input) {
+        let api = api.ok_or_else(need_api)?;
+        if let Some(id) = api.channel_by_handle(&name).await? {
+            return Ok((id, format!("@{name}")));
+        }
+        if let Some(id) = api.channel_by_username(&name).await? {
+            return Ok((id, name));
+        }
+        return Err(format!(
+            "YouTube has no channel `{name}` (tried it as @handle and as old username); use the \
+             channel's @handle or its UC... ID"
+        ));
+    }
     Err(format!(
-        "can't tell which channel `{input}` is; use the channel's link or its UC... ID \
-         (video links and /c/ links aren't supported)"
+        "can't tell which channel `{input}` is; use the channel's link, @handle or UC... ID \
+         (video links aren't supported)"
     ))
+}
+
+/// The name in an older custom channel link, `youtube.com/<name>` or `youtube.com/c/<name>`.
+/// `None` for anything else (videos, Shorts, playlists, search, and the link forms handled
+/// above).
+fn custom_name(url: &str) -> Option<String> {
+    const NOT_CHANNELS: &[&str] = &[
+        "watch", "shorts", "live", "playlist", "results", "feed", "embed", "channel", "user",
+        "hashtag", "post", "clip", "gaming", "premium", "account",
+    ];
+    let path = url.split_once("youtube.com/")?.1;
+    let mut parts = path.split(['/', '?', '#']).filter(|p| !p.is_empty());
+    let first = parts.next()?;
+    let name = if first == "c" { parts.next()? } else { first };
+    let valid = name
+        .bytes()
+        .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b'.'));
+    if name.starts_with('@') || NOT_CHANNELS.contains(&name) || !valid {
+        return None;
+    }
+    Some(name.to_owned())
 }
 
 /// The channel ID that directly follows `marker` in `text`, if valid.
@@ -342,6 +378,23 @@ fn id_after(text: &str, marker: &str) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn custom_channel_links() {
+        let name = |u: &str| super::custom_name(u);
+        assert_eq!(
+            name("https://www.youtube.com/kammyshep").as_deref(),
+            Some("kammyshep")
+        );
+        assert_eq!(
+            name("youtube.com/c/Some_Name/videos").as_deref(),
+            Some("Some_Name")
+        );
+        assert_eq!(name("https://www.youtube.com/watch?v=abc"), None);
+        assert_eq!(name("https://www.youtube.com/shorts/abc"), None);
+        assert_eq!(name("https://www.youtube.com/@handle"), None);
+        assert_eq!(name("https://www.youtube.com/"), None);
+    }
+
     use super::*;
 
     const SAMPLE: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
