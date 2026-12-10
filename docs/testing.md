@@ -263,7 +263,7 @@ for the bots already in your servers, add them to the bot's role.
 | `!mod cleanup user @someone 3`, `!mod cleanup bots 10` only delete theirs | | ✅ 2026-12-10: `user` deleted exactly 3; `bots 10` deleted the last 10 bot messages and commands, members' messages kept |
 | `!admin addrole @someone <role>` / `!admin removerole` work; a role above the bot's gives a clear error | refused ✅ 2026-11-20 (bot role too low) | refused ✅ 2026-11-20 (bot role too low) |
 | After moving the bot's role above the test role: `!admin addrole Testing Role @a @b` gives it to both (names, no pings); `removerole Testing Role @a` takes it back (one person only); a too-high role names which role to move | | ✅ 2026-12-10 (role as a mention; two members given it by name, no pings; removerole took it from one; an unknown role name is refused) |
-| `!admin announce #channel hello` posts there; a channel ID from another server is refused | | |
+| `!admin announce #channel hello` posts there; a channel ID from another server is refused | | posted ✅ 2026-12-10; other-server channel ID not tried |
 
 Fluxer's bulk-delete limits and role API are untested; note anything odd.
 
