@@ -350,7 +350,7 @@ with its version. It's saved in `/data/bin`, so later starts skip the download.
 | `!music remove 2`, `!music shuffle`, `!music clear`, `!music stop` | `remove 2`, `shuffle`, `clear` (98 removed), `stop` ✅ 2026-12-10 | `remove 2`, `shuffle`, `clear` (98 removed), `stop` (music stopped) ✅ 2026-12-10 |
 | Someone outside the bot's channel can't `!music skip`; a mod can | | |
 | A long track (30+ min) plays to the end without cutting off | ✅ 2026-12-10 (1:18:20 track; left after 10 min idle) | ✅ 2026-12-10 (1:18:20 track, through a gateway reconnect; left after 10 min idle) |
-| `!music play` with nothing after it resumes a paused song | | ✅ 2026-12-10 |
+| `!music play` with nothing after it resumes a paused song | ✅ 2026-12-10 | ✅ 2026-12-10 |
 | `!music update` reports the yt-dlp version | ✅ 2026-12-10 (stable@2026.12.06, up to date) | ✅ 2026-12-10 (stable@2026.12.06, up to date) |
 | Memory while playing (Unraid's Docker page), to compare with Red + Lavalink | 112.5 MiB, 0.06% CPU (2026-11-22); both platforms at once: 251.8 MiB, 0.17% CPU | ~230 MB (idle ~60 MB; 34 MiB after 24 h idle, Red 376 MiB) |
 
