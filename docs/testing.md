@@ -347,7 +347,7 @@ with its version. It's saved in `/data/bin`, so later starts skip the download.
 | `!music volume 30` while playing: quieter right away; the next track is quiet too; `!music volume` says 30%; still 30% after a container restart; `!music volume 100` back to normal | ✅ 2026-12-01 | |
 | `!music skip` moves to the next track; the next one starts by itself when one ends | skip ✅ 2026-12-10 (next track started right away) | skip ✅ 2026-12-10 (next track started right away) |
 | A playlist link queues its tracks ("Queued n tracks from the playlist") | ✅ 2026-12-10 (99 tracks queued) | ✅ 2026-12-10 (YouTube Music playlist: 99 tracks queued; at most 100 are read) |
-| `!music remove 2`, `!music shuffle`, `!music clear`, `!music stop` | `remove 2`, `shuffle` ✅ 2026-12-10; `clear`, `stop` pending | `remove 2`, `shuffle`, `clear` (98 removed), `stop` (music stopped) ✅ 2026-12-10 |
+| `!music remove 2`, `!music shuffle`, `!music clear`, `!music stop` | `remove 2`, `shuffle`, `clear` (98 removed), `stop` ✅ 2026-12-10 | `remove 2`, `shuffle`, `clear` (98 removed), `stop` (music stopped) ✅ 2026-12-10 |
 | Someone outside the bot's channel can't `!music skip`; a mod can | | |
 | A long track (30+ min) plays to the end without cutting off | | |
 | `!music update` reports the yt-dlp version | ✅ 2026-12-10 (stable@2026.12.06, up to date) | ✅ 2026-12-10 (stable@2026.12.06, up to date) |
