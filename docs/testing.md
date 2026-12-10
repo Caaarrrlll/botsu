@@ -257,10 +257,10 @@ for the bots already in your servers, add them to the bot's role.
 |---|---|---|
 | A regular member doesn't see `cleanup`/`addrole`/`set` in `!help` and gets "You need to be …" | | |
 | `!set modrole add <role>`, `!set roles` shows it; a member with that role can `!mod cleanup` | | |
-| `!setprefix ?`: `?help` works, `!help` doesn't any more; `!setprefix reset` still works and brings `!` back; a regular member is refused | | |
-| `!cc create rules Be nice, {author}.` then `!rules` answers with a mention; `!cc list`, `!cc show rules`; `!cc create ping x` is refused (built-in); a regular member can use and list but not create | | |
+| `!setprefix ?`: `?help` works, `!help` doesn't any more; `!setprefix reset` still works and brings `!` back; a regular member is refused | | `?help` and reset ✅ 2026-12-10; member refusal pending |
+| `!cc create rules Be nice, {author}.` then `!rules` answers with a mention; `!cc list`, `!cc show rules`; `!cc create ping x` is refused (built-in); a regular member can use and list but not create | | create, run (mention), list, `ping` refused, delete ✅ 2026-12-10; `show` and member checks pending |
 | `!mod cleanup messages 5` deletes 5 messages plus the command; the confirmation vanishes after 5 s | ✅ 2026-11-20 | ✅ 2026-11-20 |
-| `!mod cleanup user @someone 3`, `!mod cleanup bots 10` only delete theirs | | |
+| `!mod cleanup user @someone 3`, `!mod cleanup bots 10` only delete theirs | | `user` ✅ 2026-12-10 (exactly 3, confirmation removed itself); `bots` pending |
 | `!admin addrole @someone <role>` / `!admin removerole` work; a role above the bot's gives a clear error | refused ✅ 2026-11-20 (bot role too low) | refused ✅ 2026-11-20 (bot role too low) |
 | After moving the bot's role above the test role: `!admin addrole Testing Role @a @b` gives it to both (names, no pings); `removerole Testing Role @a` takes it back (one person only); a too-high role names which role to move | | |
 | `!admin announce #channel hello` posts there; a channel ID from another server is refused | | |
