@@ -258,7 +258,7 @@ for the bots already in your servers, add them to the bot's role.
 | A regular member doesn't see `cleanup`/`addrole`/`set` in `!help` and gets "You need to be …" | | |
 | `!set modrole add <role>`, `!set roles` shows it; a member with that role can `!mod cleanup` | | |
 | `!setprefix ?`: `?help` works, `!help` doesn't any more; `!setprefix reset` still works and brings `!` back; a regular member is refused | new prefix and reset ✅ (user, by 2026-12-10); member refusal pending | `?help` and reset ✅ 2026-12-10; member refusal pending |
-| `!cc create rules Be nice, {author}.` then `!rules` answers with a mention; `!cc list`, `!cc show rules`; `!cc create ping x` is refused (built-in); a regular member can use and list but not create | | create, run (mention), list, show, `ping` refused, delete ✅ 2026-12-10; member checks pending |
+| `!cc create rules Be nice, {author}.` then `!rules` answers with a mention; `!cc list`, `!cc show rules`; `!cc create ping x` is refused (built-in); a regular member can use and list but not create | create, run (mention), list, show, `ping` refused, delete ✅ 2026-12-10; member checks pending | create, run (mention), list, show, `ping` refused, delete ✅ 2026-12-10; member checks pending |
 | `!mod cleanup messages 5` deletes 5 messages plus the command; the confirmation vanishes after 5 s | ✅ 2026-11-20 | ✅ 2026-11-20 |
 | `!mod cleanup user @someone 3`, `!mod cleanup bots 10` only delete theirs | | ✅ 2026-12-10: `user` deleted exactly 3; `bots 10` deleted the last 10 bot messages and commands, members' messages kept |
 | `!admin addrole @someone <role>` / `!admin removerole` work; a role above the bot's gives a clear error | refused ✅ 2026-11-20 (bot role too low) | refused ✅ 2026-11-20 (bot role too low) |
