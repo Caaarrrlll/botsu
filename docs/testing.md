@@ -197,8 +197,8 @@ is skipped and listed. Nothing already published or already live is posted.
 |---|---|---|
 | Any member can `!tube add`, `!tube list` and `!tube remove` | | `add` ✅ 2026-11-20 |
 | A non-admin's `!tube import` and `!tube shorts` get "You need to be an admin"; an admin of that server (no BOTSU_OWNERS entry) can use them | | |
-| `!tube add @SomeChannel` replies with the channel name and latest video, no flood of old videos | | bare `youtube.com/<name>` link ✅ 2026-12-10 |
-| A new Short is not posted; after `!tube shorts <name> on` it is | | none posted with Shorts off (2026-12-03); `on` not tried yet |
+| `!tube add @SomeChannel` replies with the channel name and latest video, no flood of old videos | ✅ 2026-11-20 (IDs and @handle); bare `youtube.com/<name>` link ✅ 2026-12-10 | bare `youtube.com/<name>` link ✅ 2026-12-10 |
+| A new Short is not posted; after `!tube shorts <name> on` it is | Shorts turned on for a Shorts channel 2026-12-10; next Short pending | none posted with Shorts off (2026-12-03); `on` not tried yet |
 | A live stream posts "is live on YouTube"; a scheduled one posts only when it starts | live ✅ 2026-11-20 (scheduled not checked) | live ✅ 2026-11-20 (scheduled not checked) |
 | `!tube add <link> #other-channel` posts the notice in the other channel | ✅ 2026-12-03 (with `twitch add … #channel`) | ✅ 2026-12-03 (with `twitch add … #channel`) |
 | `!tube list` shows it; `!tube remove <name>` removes it | | |
@@ -350,7 +350,7 @@ with its version. It's saved in `/data/bin`, so later starts skip the download.
 | `!music remove 2`, `!music shuffle`, `!music clear`, `!music stop` | | `remove 2`, `shuffle`, `clear` (98 removed), `stop` (music stopped) ✅ 2026-12-10 |
 | Someone outside the bot's channel can't `!music skip`; a mod can | | |
 | A long track (30+ min) plays to the end without cutting off | | |
-| `!music update` reports the yt-dlp version | | ✅ 2026-12-10 (stable@2026.12.06, up to date) |
+| `!music update` reports the yt-dlp version | ✅ 2026-12-10 (stable@2026.12.06, up to date) | ✅ 2026-12-10 (stable@2026.12.06, up to date) |
 | Memory while playing (Unraid's Docker page), to compare with Red + Lavalink | 112.5 MiB, 0.06% CPU (2026-11-22); both platforms at once: 251.8 MiB, 0.17% CPU | ~230 MB (idle ~60 MB; 34 MiB after 24 h idle, Red 376 MiB) |
 
 A long pause can make YouTube drop the download (yt-dlp waits on a full pipe while paused); if a
@@ -437,7 +437,7 @@ Subscribed 2026-11-27. First post 2026-12-02 16:32 SAST on Discord and Fluxer (o
 | A member without a mod or admin role gets "You need to be mod" for every `$freegames` subcommand, and help doesn't list it | |
 | A new free game (Epic changes Thursdays) posts an embed: store, "Free Game: <name>", Price with the old price struck out, Free until, the art; no text above it | ✅ 2026-12-02/03: GOG and Epic on Discord and Fluxer |
 | A restart doesn't post it again | ✅ 2026-12-03 |
-| `$freegames mention @role` puts the role above the next embed; `$freegames message epic = {title} is free!` replaces the text | set ✅ 2026-12-10 on Fluxer (mention for all 3 stores; text per store and for all); next post pending |
+| `$freegames mention @role` puts the role above the next embed; `$freegames message epic = {title} is free!` replaces the text | set ✅ 2026-12-10 on Fluxer and Discord (mention for all 3 stores; text per store and for all); next post pending |
 | `$freegames remove steam` leaves Epic and GOG | ✅ 2026-12-03 |
 | `$set embeds off`: a plain-text post with the link instead | ✅ 2026-12-03 (Fluxer, Epic: MAFIA HOTEL) |
 | Works the same on Fluxer | ✅ 2026-12-02 (official Fluxer) |
