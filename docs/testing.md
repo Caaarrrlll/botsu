@@ -107,12 +107,12 @@ INFO botsu_discord: connected to Discord user=botsu-dev guilds=3
 
 | Test | Discord | Fluxer |
 |---|---|---|
-| `!ping` answers `Pong! (<platform>)` | | |
+| `!ping` answers `Pong! (<platform>)` |  ✅ 2026-12-10 | |
 | `$help` sends one message per section, **Administration** (admin, mod, set, setprefix) and **Cool Things** (music, cc, invite, tube, twitch, feedback), each a code block; groups list their subcommands indented; only what you may run; uses the server's prefix; `ping` works but isn't listed | ✅ 2026-11-22 | |
-| `!invite` lists one link per connected platform (Discord, Fluxer), without link previews; each link opens the add-bot page | | |
-| `!feedback` (or `!bug`, `!feature`, `!issue`) links to the GitHub issues page | | |
-| `!PING` (upper case) works | | |
-| Messages without the prefix are ignored | | |
+| `!invite` lists one link per connected platform (Discord, Fluxer), without link previews; each link opens the add-bot page |  ✅ 2026-12-10 | |
+| `!feedback` (or `!bug`, `!feature`, `!issue`) links to the GitHub issues page |  ✅ 2026-12-10 | |
+| `!PING` (upper case) works |  ✅ 2026-12-10 | |
+| Messages without the prefix are ignored |  ✅ 2026-12-10 | |
 | Messages from other bots (for example Red) are ignored | | |
 | Works on every Discord server the bot is in | | n/a |
 | Bot reconnects after a network drop (disable Wi-Fi for ~30 s) | | |
@@ -343,13 +343,14 @@ with its version. It's saved in `/data/bin`, so later starts skip the download.
 | Log shows `yt-dlp ready` with a version | | |
 | `!music play never gonna give you up` joins and posts "Now playing …"; you hear it | ✅ 2026-11-22 | ✅ 2026-11-19 |
 | Two more `!music play …`: "Queued … at position n"; `!music queue` lists them | queued and `queue` with total length ✅ 2026-12-10 | queued ✅ 2026-12-09; `queue` lists them with total length ✅ 2026-12-10 |
-| `!music pause`, wait a minute, `!music resume`: it carries on where it stopped; `!music now` says "(paused)" while paused | | ✅ |
+| `!music pause`, wait a minute, `!music resume`: it carries on where it stopped; `!music now` says "(paused)" while paused | ✅ 2026-12-10 | ✅ |
 | `!music volume 30` while playing: quieter right away; the next track is quiet too; `!music volume` says 30%; still 30% after a container restart; `!music volume 100` back to normal | ✅ 2026-12-01 | |
 | `!music skip` moves to the next track; the next one starts by itself when one ends | skip ✅ 2026-12-10 (next track started right away) | skip ✅ 2026-12-10 (next track started right away) |
 | A playlist link queues its tracks ("Queued n tracks from the playlist") | ✅ 2026-12-10 (99 tracks queued) | ✅ 2026-12-10 (YouTube Music playlist: 99 tracks queued; at most 100 are read) |
 | `!music remove 2`, `!music shuffle`, `!music clear`, `!music stop` | `remove 2`, `shuffle`, `clear` (98 removed), `stop` ✅ 2026-12-10 | `remove 2`, `shuffle`, `clear` (98 removed), `stop` (music stopped) ✅ 2026-12-10 |
 | Someone outside the bot's channel can't `!music skip`; a mod can | | |
 | A long track (30+ min) plays to the end without cutting off | ✅ 2026-12-10 (1:18:20 track; left after 10 min idle) | ✅ 2026-12-10 (1:18:20 track, through a gateway reconnect; left after 10 min idle) |
+| `!music play` with nothing after it resumes a paused song | | |
 | `!music update` reports the yt-dlp version | ✅ 2026-12-10 (stable@2026.12.06, up to date) | ✅ 2026-12-10 (stable@2026.12.06, up to date) |
 | Memory while playing (Unraid's Docker page), to compare with Red + Lavalink | 112.5 MiB, 0.06% CPU (2026-11-22); both platforms at once: 251.8 MiB, 0.17% CPU | ~230 MB (idle ~60 MB; 34 MiB after 24 h idle, Red 376 MiB) |
 

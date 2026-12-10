@@ -101,7 +101,8 @@ for "now playing" and a player task. `music play` looks the query up with yt-dlp
 starts `yt-dlp -f bestaudio/best -o -` when the track starts and pipes it into the adapter's
 ffmpeg (`AudioInput::Pipe`): yt-dlp does the fetching, since YouTube often refuses bare stream URLs
 handed to ffmpeg. It then polls `is_playing` every second (after a 5 s grace) until it ends
-or a skip (`Notify`, new per player task) arrives. `music pause|resume` calls the adapter's
+or a skip (`Notify`, new per player task) arrives. `music pause|resume` (or `play` with no
+arguments while paused) calls the adapter's
 `set_paused` and marks the `Guild` paused: the player doesn't end a paused track, and gives a
 resumed one the 5 s grace again. `is_playing` is false while paused, so the idle timer still
 leaves after 10 minutes. `music volume <0-150>` saves the server's volume in `guild_settings`

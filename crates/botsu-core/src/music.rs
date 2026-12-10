@@ -472,6 +472,27 @@ impl MusicCommand {
         Ok(())
     }
 
+    /// `pause` and `resume` (and `play` on its own while paused).
+    async fn set_paused(&self, ctx: &CommandContext, here: &Here, pause: bool) -> Result<()> {
+        self.require_listener(ctx, here).await?;
+        let track = self.music.mark_paused(&here.key, pause)?;
+        if let Err(e) = here.voice.set_paused(&here.guild, pause).await {
+            let _ = self.music.mark_paused(&here.key, !pause);
+            return Err(e);
+        }
+        let text = if pause {
+            format!(
+                "Paused {}. `{}resume` to continue; I leave after 10 minutes paused.",
+                describe(&track),
+                ctx.prefix
+            )
+        } else {
+            format!("Resumed {}.", describe(&track))
+        };
+        ctx.reply(&text).await?;
+        Ok(())
+    }
+
     async fn play(&self, ctx: &CommandContext, here: &Here) -> Result<()> {
         let query = ctx
             .args
@@ -618,7 +639,8 @@ impl Command for MusicCommand {
     fn help(&self) -> &'static str {
         match self.sub {
             Sub::Play => {
-                "Play or queue a song: search words, or a YouTube (or other) link or playlist."
+                "Play or queue a song: search words, or a YouTube (or other) link or playlist. \
+                 On its own, resumes a paused song."
             }
             Sub::Skip => "Skip the current song.",
             Sub::Pause => "Pause the current song (I leave after 10 minutes paused).",
@@ -662,6 +684,10 @@ impl Command for MusicCommand {
         }
         let here = self.here(&ctx)?;
         match self.sub {
+            // `play` on its own resumes a paused song.
+            Sub::Play if ctx.args.trim().is_empty() && self.music.is_paused(&here.key) => {
+                self.set_paused(&ctx, &here, false).await?
+            }
             Sub::Play => self.play(&ctx, &here).await?,
             Sub::Queue => self.queue(&ctx, &here).await?,
             Sub::Now => {
@@ -690,23 +716,7 @@ impl Command for MusicCommand {
                 ctx.reply(&text).await?;
             }
             Sub::Pause | Sub::Resume => {
-                self.require_listener(&ctx, &here).await?;
-                let pause = self.sub == Sub::Pause;
-                let track = self.music.mark_paused(&here.key, pause)?;
-                if let Err(e) = here.voice.set_paused(&here.guild, pause).await {
-                    let _ = self.music.mark_paused(&here.key, !pause);
-                    return Err(e);
-                }
-                let text = if pause {
-                    format!(
-                        "Paused {}. `{}resume` to continue; I leave after 10 minutes paused.",
-                        describe(&track),
-                        ctx.prefix
-                    )
-                } else {
-                    format!("Resumed {}.", describe(&track))
-                };
-                ctx.reply(&text).await?;
+                self.set_paused(&ctx, &here, self.sub == Sub::Pause).await?
             }
             Sub::Stop => {
                 self.require_listener(&ctx, &here).await?;
