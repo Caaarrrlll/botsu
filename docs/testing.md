@@ -350,7 +350,7 @@ with its version. It's saved in `/data/bin`, so later starts skip the download.
 | `!music remove 2`, `!music shuffle`, `!music clear`, `!music stop` | | |
 | Someone outside the bot's channel can't `!music skip`; a mod can | | |
 | A long track (30+ min) plays to the end without cutting off | | |
-| `!music update` reports the yt-dlp version | | |
+| `!music update` reports the yt-dlp version | | ✅ 2026-12-10 (stable@2026.12.06, up to date) |
 | Memory while playing (Unraid's Docker page), to compare with Red + Lavalink | 112.5 MiB, 0.06% CPU (2026-11-22); both platforms at once: 251.8 MiB, 0.17% CPU | ~230 MB (idle ~60 MB; 34 MiB after 24 h idle, Red 376 MiB) |
 
 A long pause can make YouTube drop the download (yt-dlp waits on a full pipe while paused); if a
