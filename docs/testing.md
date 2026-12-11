@@ -438,7 +438,7 @@ Subscribed 2026-11-27. First post 2026-12-02 16:32 SAST on Discord and Fluxer (o
 | A member without a mod or admin role gets "You need to be mod" for every `$freegames` subcommand, and help doesn't list it | |
 | A new free game (Epic changes Thursdays) posts an embed: store, "Free Game: <name>", Price with the old price struck out, Free until, the art; no text above it | ✅ 2026-12-02/03: GOG and Epic on Discord and Fluxer |
 | A restart doesn't post it again | ✅ 2026-12-03 |
-| `$freegames mention @role` puts the role above the next embed; `$freegames message epic = {title} is free!` replaces the text | set ✅ 2026-12-10 on Fluxer and Discord (mention for all 3 stores; text per store and for all); Fluxer post with the ping and custom text ✅ 2026-12-11 (Epic); Discord post pending |
+| `$freegames mention @role` puts the role above the next embed; `$freegames message epic = {title} is free!` replaces the text | set ✅ 2026-12-10 on Fluxer and Discord (mention for all 3 stores; text per store and for all); post with the ping and custom text ✅ 2026-12-11 on both (Epic) |
 | `$freegames remove steam` leaves Epic and GOG | ✅ 2026-12-03 |
 | `$set embeds off`: a plain-text post with the link instead | ✅ 2026-12-03 (Fluxer, Epic: MAFIA HOTEL) |
 | Works the same on Fluxer | ✅ 2026-12-02 (official Fluxer) |
