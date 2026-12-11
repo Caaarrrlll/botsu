@@ -198,7 +198,7 @@ is skipped and listed. Nothing already published or already live is posted.
 | Any member can `!tube add`, `!tube list` and `!tube remove` | | `add` ✅ 2026-11-20 |
 | A non-admin's `!tube import` and `!tube shorts` get "You need to be an admin"; an admin of that server (no BOTSU_OWNERS entry) can use them | | |
 | `!tube add @SomeChannel` replies with the channel name and latest video, no flood of old videos | ✅ 2026-11-20 (IDs and @handle); bare `youtube.com/<name>` link ✅ 2026-12-10 | bare `youtube.com/<name>` link ✅ 2026-12-10 |
-| A new Short is not posted; after `!tube shorts <name> on` it is | ✅ 2026-12-11 (Kammyshep Short posted with Shorts on) | none posted with Shorts off (2026-12-03); `on` not tried yet |
+| A new Short is not posted; after `!tube shorts <name> on` it is | ✅ 2026-12-11 (Kammyshep Short posted with Shorts on) | none posted with Shorts off (2026-12-03); ✅ 2026-12-11 (posted with Shorts on) |
 | A live stream posts "is live on YouTube"; a scheduled one posts only when it starts | live ✅ 2026-11-20 (scheduled not checked) | live ✅ 2026-11-20 (scheduled not checked) |
 | `!tube add <link> #other-channel` posts the notice in the other channel | ✅ 2026-12-03 (with `twitch add … #channel`) | ✅ 2026-12-03 (with `twitch add … #channel`) |
 | `!tube list` shows it; `!tube remove <name>` removes it | | |
