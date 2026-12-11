@@ -126,8 +126,8 @@ Report anything odd with the log output. `BOTSU_LOG=DEBUG,INFO,WARN,ERROR` shows
 
 ### Setup
 
-1. **Owners.** Anyone can add, list and remove alerts; only bot owners (`BOTSU_OWNERS`) can import
-   lists and toggle Shorts.
+1. **Owners.** Anyone can add, list and remove alerts; only admins of that server (and bot
+   owners, `BOTSU_OWNERS`) can import lists and toggle Shorts.
    To find your ID, run `!tube import` on each platform: the bot answers with your user ID. Put
    both IDs in `.env` (`BOTSU_OWNERS=123...,157...`) and restart the bot.
 2. **Twitch (optional).** At <https://dev.twitch.tv/console/apps> → **Register Your Application**:
